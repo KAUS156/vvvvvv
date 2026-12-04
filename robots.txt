@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /aad.html
+Disallow: /ad.html
+Disallow: /dashboard.html
+Disallow: /exam-approval.html
+Disallow: /student-dashboard.html
+Disallow: /payment.html
+Disallow: /login.html
+Disallow: /student-login.html

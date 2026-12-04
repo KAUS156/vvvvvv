@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="Information and services for student login at Bihar Academic Battle.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#102d69">
+<title>Student Login | Bihar Academic Battle</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Arial,sans-serif;background:linear-gradient(135deg,#071735,#1646a0,#3979dc);display:flex;flex-direction:column;color:#172554}
+header{text-align:center;padding:25px 12px;color:white}
+.brand{font-size:clamp(21px,4vw,29px);font-weight:900}
+header p{font-size:14px;color:#dbeafe;margin-top:8px}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:16px}
+.card{background:#fff;width:100%;max-width:430px;padding:30px;border-radius:22px;box-shadow:0 20px 60px #0003}
+.logo{width:72px;height:72px;background:#eff6ff;border-radius:20px;margin:0 auto 15px;display:grid;place-items:center;font-size:38px}
+h1{text-align:center;color:#102d69;font-size:27px;margin:0}
+.subtitle{text-align:center;color:#64748b;font-size:14px;line-height:1.6;margin:10px 0 24px}
+label{display:block;font-size:14px;font-weight:700;margin:16px 0 8px}
+input{width:100%;height:47px;padding:0 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;outline:none}
+input:focus{border-color:#2563eb;box-shadow:0 0 0 3px #2563eb20}
+.password{position:relative}
+.password input{padding-right:65px}
+.show{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:white;color:#1d4ed8;font-weight:bold;cursor:pointer}
+button{font-family:inherit}
+.primary,.google{width:100%;min-height:49px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer}
+.primary{margin-top:20px;border:0;background:linear-gradient(90deg,#1646a0,#2563eb);color:white}
+.google{display:flex;justify-content:center;align-items:center;gap:12px;background:white;border:1px solid #cbd5e1;color:#1e293b}
+.google:hover{background:#f8fafc}
+.google .g{font-size:23px;color:#4285f4;font-weight:900}
+button:disabled{opacity:.6;cursor:wait}
+.divider{display:flex;align-items:center;gap:12px;color:#64748b;font-size:13px;margin:20px 0}
+.divider:before,.divider:after{content:"";height:1px;background:#e2e8f0;flex:1}
+.forgot{text-align:right;margin-top:13px}
+a{color:#1d4ed8;text-decoration:none;font-size:14px}
+a:hover{text-decoration:underline}
+.message{display:none;padding:12px;border-radius:9px;margin:0 0 15px;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.message.error{display:block;color:#991b1b;background:#fef2f2;border:1px solid #fecaca}
+.message.success{display:block;color:#166534;background:#f0fdf4;border:1px solid #bbf7d0}
+.register{text-align:center;border-top:1px solid #e2e8f0;margin-top:23px;padding-top:20px;font-size:14px;line-height:1.8;color:#64748b}
+footer{text-align:center;padding:15px;color:#dbeafe;font-size:12px}
+@media(max-width:480px){.card{padding:24px 20px}}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="brand">BIHAR ACADEMIC BATTLE</div>
+  <p>Bihar's Academic Battle Platform</p>
+</header>
+
+<main>
+<section class="card">
+  <div class="logo">🎓</div>
+  <h1>Student Login</h1>
+  <p class="subtitle">अपने अकाउंट से लॉगिन करें और अपना Academic Battle Dashboard खोलें।</p>
+
+  <div id="message" class="message" role="status" aria-live="polite"></div>
+
+  <button type="button" id="googleBtn" class="google">
+    <span class="g">G</span> Continue with Google
+  </button>
+
+  <div class="divider">या Email से लॉगिन करें</div>
+
+  <form id="loginForm">
+    <label for="email">Email Address</label>
+    <input id="email" type="email" placeholder="student@example.com" autocomplete="username" required>
+
+    <label for="password">Password</label>
+    <div class="password">
+      <input id="password" type="password" placeholder="अपना पासवर्ड डालें" autocomplete="current-password" required>
+      <button type="button" class="show" id="showPassword">Show</button>
+    </div>
+
+    <div class="forgot">
+      <a href="#" id="forgotPassword">Forgot Password?</a>
+    </div>
+
+    <button class="primary" id="loginBtn" type="submit">Login to Academic Battle →</button>
+  </form>
+
+  <div class="register">
+    पहली बार Google से आ रहे हैं? Google बटन दबाएँ।
+    <br>Google Login पर पहली बार आपकी प्रोफाइल बनाई जाएगी।
+  </div>
+</section>
+</main>
+
+<footer>© 2026 Bihar Academic Battle</footer>
+
+<script type="module">
+import { initializeApp, getApps } from
+  "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
+
+import {
+  getAuth, GoogleAuthProvider, signInWithPopup,
+  signInWithEmailAndPassword, sendPasswordResetEmail,
+  onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
+
+import {
+  getDatabase, ref, get, set, update, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBO6-Qq6Yh6E4ECx9BXGySqzC8J2zdHYzs",
+  authDomain: "babbihar-23fcc.firebaseapp.com",
+  projectId: "babbihar-23fcc",
+  storageBucket: "babbihar-23fcc.firebasestorage.app",
+  messagingSenderId: "310810953638",
+  appId: "1:310810953638:web:cbaafbf43b5cfd2dffb167",
+  measurementId: "G-43J5L0K1MZ",
+  databaseURL: "https://babbihar-23fcc-default-rtdb.firebaseio.com/"
+};
+
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+const provider = new GoogleAuthProvider();
+provider.setCustomParameters({prompt:"select_account"});
+
+const $ = id => document.getElementById(id);
+const message = $("message");
+const loginBtn = $("loginBtn");
+const googleBtn = $("googleBtn");
+let busy = false;
+
+function showMessage(text,type="error"){
+  message.textContent=text;
+  message.className="message "+type;
+}
+function clearMessage(){
+  message.textContent="";
+  message.className="message";
+}
+function loading(value){
+  loginBtn.disabled=value;
+  googleBtn.disabled=value;
+  loginBtn.textContent=value?"Please wait...":"Login to Academic Battle →";
+  googleBtn.innerHTML=value?"Google से लॉगिन हो रहा है...":'<span class="g">G</span> Continue with Google';
+}
+function friendlyError(e){
+  const errors={
+    "auth/invalid-credential":"Email या Password गलत है।",
+    "auth/invalid-email":"सही Email Address डालें।",
+    "auth/user-not-found":"इस Email से अकाउंट नहीं मिला।",
+    "auth/wrong-password":"Password गलत है।",
+    "auth/too-many-requests":"बहुत प्रयास हुए हैं। कुछ देर बाद कोशिश करें।",
+    "auth/network-request-failed":"Internet कनेक्शन जाँचें।",
+    "auth/operation-not-allowed":"Firebase Console में यह Login Method चालू करें।",
+    "auth/popup-closed-by-user":"Google Login विंडो बंद कर दी गई।",
+    "auth/popup-blocked":"ब्राउज़र में Pop-ups की अनुमति दें।",
+    "auth/unauthorized-domain":"Firebase Authentication में अपनी वेबसाइट का Domain जोड़ें।",
+    "auth/account-exists-with-different-credential":"यह Email किसी दूसरे Login Method से जुड़ा है। पहले उसी तरीके से लॉगिन करें।"
+  };
+  return errors[e.code] || "Login Error: "+(e.code||e.message||"Unknown error");
+}
+
+// Create the student's profile once. Later logins update only basic
+// account details and do not erase class, school or battle scores.
+async function saveStudentProfile(user){
+  const profileRef=ref(db,"studentProfiles/"+user.uid);
+  const snapshot=await get(profileRef);
+
+  if(!snapshot.exists()){
+    await set(profileRef,{
+      uid:user.uid,
+      name:user.displayName||"",
+      email:user.email||"",
+      photoURL:user.photoURL||"",
+      provider:user.providerData.some(p=>p.providerId==="google.com")?"google":"email",
+      createdAt:serverTimestamp()
+    });
+  }else{
+    const old=snapshot.val()||{};
+    await update(profileRef,{
+      name:user.displayName||old.name||"",
+      email:user.email||old.email||"",
+      photoURL:user.photoURL||old.photoURL||""
+    });
+  }
+}
+
+async function finishLogin(user){
+  await saveStudentProfile(user);
+  window.location.replace("/student-dashboard.html");
+}
+
+async function login(action){
+  if(busy)return;
+  busy=true;
+  clearMessage();
+  loading(true);
+  let user=null;
+
+  try{
+    const result=await action();
+    user=result.user;
+    await finishLogin(user);
+  }catch(e){
+    console.error("Student Login Error:",e);
+    if(user){
+      try{await signOut(auth)}catch(signOutError){console.error(signOutError)}
+    }
+    showMessage(friendlyError(e));
+  }finally{
+    busy=false;
+    loading(false);
+  }
+}
+
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const email=$("email").value.trim();
+  const password=$("password").value;
+  if(!email||!password){
+    showMessage("Email और Password भरें।");
+    return;
+  }
+  await login(()=>signInWithEmailAndPassword(auth,email,password));
+});
+
+googleBtn.addEventListener("click",()=>{
+  login(()=>signInWithPopup(auth,provider));
+});
+
+$("showPassword").addEventListener("click",()=>{
+  const input=$("password");
+  const visible=input.type==="password";
+  input.type=visible?"text":"password";
+  $("showPassword").textContent=visible?"Hide":"Show";
+});
+
+$("forgotPassword").addEventListener("click",async e=>{
+  e.preventDefault();
+  clearMessage();
+  const email=$("email").value.trim();
+  if(!email){
+    showMessage("पहले अपना Email Address भरें।");
+    $("email").focus();
+    return;
+  }
+  try{
+    await sendPasswordResetEmail(auth,email);
+    showMessage("यदि इस Email का अकाउंट मौजूद है, तो Password Reset Email भेज दिया गया है। Inbox और Spam जाँचें।","success");
+  }catch(e){
+    showMessage(friendlyError(e));
+  }
+});
+
+// Existing authenticated users can open their dashboard too.
+onAuthStateChanged(auth,async user=>{
+  if(!user||busy)return;
+  busy=true;
+  loading(true);
+  try{
+    await finishLogin(user);
+  }catch(e){
+    console.error("Existing login/profile error:",e);
+    showMessage(
+      e.code==="PERMISSION_DENIED"||e.code==="database/permission-denied"
+      ?"Database Permission Denied। Realtime Database Rules जाँचें।"
+      :"प्रोफाइल सेव नहीं हुई। Firebase Database Rules और Internet जाँचें।"
+    );
+    try{await signOut(auth)}catch(_){}
+  }finally{
+    busy=false;
+    loading(false);
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="Find information about student certificates issued through Bihar Academic Battle.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#102b67">
+<title>Student Certificate | Bihar Academic Battle</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#edf2fa;color:#102b67}
+header{background:linear-gradient(120deg,#09265b,#2458b5);color:#fff;text-align:center;padding:20px 12px}
+header h1{margin:0;font-size:clamp(21px,4vw,32px)}
+header p{margin:7px 0 0}
+.container{max-width:1100px;margin:25px auto;padding:15px}
+.panel{background:#fff;padding:22px;border-radius:15px;box-shadow:0 5px 24px #102b6715;margin-bottom:20px}
+h2{margin-top:0}
+.search-row,.actions{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1;min-width:180px;padding:13px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px}
+button{padding:13px 18px;border:0;border-radius:8px;background:#123d85;color:#fff;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#475569}
+.hidden{display:none!important}
+#message{margin-top:12px;line-height:1.6;overflow-wrap:anywhere}
+.actions{margin-bottom:15px}
+.certificate-scroll{overflow:auto;background:#dbe4f1;padding:12px}
+.certificate{
+  width:100%;max-width:1440px;min-width:680px;
+  aspect-ratio:1440/1024;margin:auto;position:relative;
+  overflow:hidden;color:#092d65;
+  background:#fffaf0 url("/image/6bfc6a6e-8b34-4890-bdc9-a6dbb25530e2.png") center/100% 100% no-repeat;
+  border:5px solid #d5a52c;
+  print-color-adjust:exact;-webkit-print-color-adjust:exact;
+}
+.certificate-content{position:absolute;inset:4% 13% 7%;text-align:center;font-family:Georgia,serif}
+.cert-brand{display:flex;align-items:center;justify-content:center;gap:15px}
+.cert-logo{width:clamp(45px,8vw,105px);height:clamp(45px,8vw,105px);object-fit:contain}
+.brand-title{font-size:clamp(14px,3vw,37px);font-weight:900;margin:0}
+.brand-subtitle{font-size:clamp(7px,1.3vw,15px);font-weight:bold;letter-spacing:2px;margin:6px 0;color:#b48718}
+.brand-tagline{font-size:clamp(7px,1.2vw,14px);font-style:italic}
+.cert-title{font-size:clamp(28px,6vw,76px);letter-spacing:3px;margin:12px 0 0}
+.cert-subtitle{font-size:clamp(11px,2vw,24px);letter-spacing:4px;color:#c99b28;font-weight:bold}
+.presented{font-size:clamp(9px,1.6vw,19px);font-style:italic;margin:15px 0 0}
+.student-name{font-family:"Brush Script MT","Segoe Script",cursive;font-size:clamp(30px,5.5vw,65px);font-weight:bold;font-style:italic;margin:0;color:#092d65;overflow-wrap:anywhere}
+.description{font-size:clamp(9px,1.5vw,18px);line-height:1.45;font-style:italic;margin:5px 0 14px}
+.details{width:100%;border:2px solid #d1a32d;background:#fffdf0d9;padding:5px 12px;display:grid;grid-template-columns:1fr 1fr;gap:0 20px;text-align:left}
+.detail{display:grid;grid-template-columns:41% 59%;gap:5px;padding:5px 0;border-bottom:1px solid #e6d5a6;font-size:clamp(7px,1.05vw,13px);overflow-wrap:anywhere}
+.detail strong{font-weight:bold}
+.signatures{display:grid;grid-template-columns:1fr 110px 1fr;align-items:end;gap:12px;margin-top:14px}
+.sign-block{text-align:center;font-size:clamp(7px,1vw,12px)}
+.sign-line{border-top:1px solid #173b79;padding-top:5px;margin-top:5px}
+.seal{height:clamp(50px,7vw,90px);width:clamp(50px,7vw,90px);border:4px double #c99a25;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;margin:auto;background:#fffaf0e8;font-weight:bold;font-size:clamp(9px,1.1vw,14px)}
+.seal small{font-size:8px;margin-top:3px}
+.signature-name{font-family:"Brush Script MT","Segoe Script",cursive;font-style:italic;font-weight:bold;font-size:clamp(12px,2.2vw,27px);white-space:nowrap}
+.bottom-tag{font-size:clamp(6px,1vw,12px);letter-spacing:2px;color:#a47b16;font-weight:bold;margin-top:13px}
+.note{font-size:13px;color:#64748b;line-height:1.6}
+footer{text-align:center;padding:20px;color:#64748b;font-size:13px}
+@media(max-width:650px){
+ .container{padding:8px}.panel{padding:15px}
+ .certificate-content{inset:4% 12% 5%}
+ .details{gap:0 7px;padding:4px}
+ .detail{grid-template-columns:42% 58%;gap:2px;padding:3px 0}
+ .signatures{grid-template-columns:1fr 55px 1fr;gap:5px;margin-top:5px}
+ .seal{width:48px;height:48px;border-width:2px}
+ .bottom-tag{margin-top:5px;letter-spacing:1px}
+}
+@media print{
+ @page{size:A4 landscape;margin:0}
+ body{margin:0;background:#fff}
+ header,.search-panel,footer,.actions,#message,.note{display:none!important}
+ .container{max-width:none;margin:0;padding:0}
+ .panel{padding:0;margin:0;box-shadow:none}
+ #certificate{display:block!important}
+ .certificate-scroll{padding:0;background:#fff;overflow:visible}
+ .certificate{width:297mm;height:210mm;max-width:none;min-width:0;aspect-ratio:auto;border:4px solid #d5a52c}
+ .certificate-content{inset:4% 13% 6%}
+ .cert-title{font-size:55px}
+ .student-name{font-size:49px}
+ .detail{font-size:12px;padding:5px}
+ .signatures{margin-top:12px}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>BIHAR ACADEMIC BATTLE</h1>
+  <p>Bihar's Academic Battle Platform</p>
+  <p>Student Certificate Portal</p>
+</header>
+
+<main class="container">
+  <section class="panel search-panel">
+    <h2>अपना Certificate खोजें</h2>
+    <p>अपने Student Account में लॉगिन करके Student ID दर्ज करें।</p>
+    <form id="searchForm">
+      <div class="search-row">
+        <input id="studentId" type="text" placeholder="Enter Student ID" maxlength="100" required>
+        <button id="searchBtn" type="submit" disabled>Search Certificate</button>
+      </div>
+    </form>
+    <div id="message" role="status" aria-live="polite"></div>
+  </section>
+
+  <section id="certificate" class="panel hidden">
+    <div class="actions">
+      <button id="printBtn" type="button">Print / Save as PDF</button>
+      <button id="demoBtn" type="button" class="secondary">Preview Sample Design</button>
+    </div>
+
+    <div class="certificate-scroll">
+      <article class="certificate">
+        <div class="certificate-content">
+
+          <div class="cert-brand">
+            <img loading="lazy" class="cert-logo" src="/image/Bihar Academic Battle Logo Collection (1).png" alt="Bihar Academic Battle Logo">
+            <div>
+              
+              <div class="brand-tagline">Learn &nbsp; | &nbsp; Compete &nbsp; | &nbsp; Grow</div>
+            </div>
+          </div>
+
+          <h1 class="cert-title">CERTIFICATE</h1>
+          <div class="cert-subtitle">OF PARTICIPATION</div>
+          <p class="presented">This certificate is proudly presented to</p>
+          <div class="student-name" id="certName">Priyam</div>
+
+          <p class="description">
+            In recognition of your active participation in the<br>
+            Bihar Academic Battle academic examination.
+          </p>
+
+          <div class="details">
+            <div class="detail"><strong>Student ID</strong><span id="certId">—</span></div>
+            <div class="detail"><strong>Certificate Date</strong><span id="certDate">—</span></div>
+            <div class="detail"><strong>Class</strong><span id="certClass">—</span></div>
+            <div class="detail"><strong>School Name</strong><span id="certSchool">—</span></div>
+            <div class="detail"><strong>Subject / Battle</strong><span id="certSubject">—</span></div>
+            <div class="detail"><strong>District</strong><span id="certDistrict">Bihar</span></div>
+            <div class="detail"><strong>Examination</strong><span id="certExam">—</span></div>
+            <div class="detail"><strong>State</strong><span>Bihar</span></div>
+          </div>
+
+          <div class="signatures">
+            <div class="sign-block">
+              <div class="sign-line">Certificate Record</div>
+            </div>
+            <div class="seal">B.A.B.<small>OFFICIAL</small><small>BIHAR</small></div>
+            <div class="sign-block">
+              <div class="signature-name">𝐤𝑎𝒖𝒔𝒉𝐚𝒍𝐤𝑢𝒎𝑎𝑟</div>
+              <div class="sign-line">
+                <strong>Kaushal Kumar</strong><br>
+                Founder / Authorized Signatory
+              </div>
+            </div>
+          </div>
+          <div class="bottom-tag">★ BIHAR ACADEMIC BATTLE ★ STUDY • COMPETE • SUCCEED ★</div>
+        </div>
+      </article>
+    </div>
+    <p class="note">Print / Save as PDF दबाकर printer destination में “Save as PDF” चुनें।</p>
+  </section>
+</main>
+
+<footer>© <span id="year"></span> Bihar Academic Battle</footer>
+
+<script type="module">
+import { auth, db } from "../firebase.js";
+import { onAuthStateChanged } from
+  "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
+import { ref, get } from
+  "https://www.gstatic.com/firebasejs/12.18.0/firebase-database.js";
+
+const form = document.getElementById("searchForm");
+const input = document.getElementById("studentId");
+const searchBtn = document.getElementById("searchBtn");
+const message = document.getElementById("message");
+const certificate = document.getElementById("certificate");
+let currentUser = null;
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+function showMessage(text, error = false) {
+  message.textContent = text;
+  message.style.color = error ? "#b91c1c" : "#166534";
+}
+
+function safe(value, fallback = "—") {
+  if (value === null || value === undefined || String(value).trim() === "") {
+    return fallback;
+  }
+  return String(value).trim();
+}
+
+function formatDate(value) {
+  if (!value) return new Date().toLocaleDateString("en-IN");
+  const date = new Date(value);
+  return Number.isNaN(date.getTime())
+    ? new Date().toLocaleDateString("en-IN")
+    : date.toLocaleDateString("en-IN", {
+        day: "2-digit", month: "long", year: "numeric"
+      });
+}
+
+function renderCertificate(record, id) {
+  document.getElementById("certName").textContent =
+    safe(record.studentName || record.name || record.fullName, "Student");
+  document.getElementById("certId").textContent = id;
+  document.getElementById("certClass").textContent =
+    safe(record.className || record.class || record.studentClass);
+  document.getElementById("certSchool").textContent = safe(record.schoolName);
+  document.getElementById("certSubject").textContent =
+    safe(record.subject || record.subjectName || record.battleName);
+  document.getElementById("certExam").textContent =
+    safe(record.examTitle || record.battleName || record.subject, "Bihar Academic Battle");
+  document.getElementById("certDistrict").textContent = safe(record.district, "Bihar");
+  document.getElementById("certDate").textContent =
+    formatDate(record.submittedAt || record.updatedAt || record.startedAt);
+
+  certificate.classList.remove("hidden");
+  certificate.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+onAuthStateChanged(auth, user => {
+  currentUser = user || null;
+  searchBtn.disabled = !currentUser;
+  showMessage(
+    currentUser
+      ? "Login सफल। अपनी Student ID दर्ज करें।"
+      : "Certificate देखने के लिए पहले Student Account से login करें।",
+    !currentUser
+  );
+});
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  certificate.classList.add("hidden");
+
+  if (!currentUser) {
+    showMessage("पहले Student Account से login करें।", true);
+    return;
+  }
+
+  const enteredId = input.value.trim();
+  if (!enteredId) {
+    showMessage("Student ID दर्ज करें।", true);
+    return;
+  }
+
+  searchBtn.disabled = true;
+  showMessage("Certificate खोजा जा रहा है…");
+
+  try {
+    // Student के authenticated UID की branch ही पढ़ी जाती है।
+    const snapshot = await get(ref(db, "computerExamAttempts/" + currentUser.uid));
+
+    if (!snapshot.exists()) {
+      showMessage("आपके account में exam record नहीं मिला। School/Admin से संपर्क करें।", true);
+      return;
+    }
+
+    const matches = Object.values(snapshot.val()).filter(record => {
+      if (!record || typeof record !== "object") return false;
+      const sameId = String(record.studentId || "").trim().toLowerCase()
+        === enteredId.toLowerCase();
+      const status = String(record.status || "").toLowerCase();
+      const completed = Boolean(record.submittedAt) ||
+        ["submitted", "completed", "evaluated"].includes(status);
+      return sameId && completed;
+    });
+
+    if (!matches.length) {
+      showMessage("इस Student ID के लिए completed exam record नहीं मिला। ID और exam status जाँचें।", true);
+      return;
+    }
+
+    matches.sort((a, b) =>
+      Number(b.submittedAt || b.updatedAt || b.startedAt || 0) -
+      Number(a.submittedAt || a.updatedAt || a.startedAt || 0)
+    );
+
+    renderCertificate(matches[0], enteredId);
+    showMessage("Certificate तैयार है।");
+  } catch (error) {
+    console.error("Certificate lookup error:", error);
+    showMessage(
+      error.code === "PERMISSION_DENIED" ||
+      error.code === "database/permission-denied"
+        ? "Firebase access denied. Login UID, database path और Firebase rules जाँचें।"
+        : "Certificate लोड नहीं हुआ। Firebase configuration और internet जाँचें।",
+      true
+    );
+  } finally {
+    searchBtn.disabled = !currentUser;
+  }
+});
+
+document.getElementById("printBtn").addEventListener("click", () => {
+  window.print();
+});
+
+document.getElementById("demoBtn").addEventListener("click", () => {
+  renderCertificate({
+    studentName: "Priyam",
+    className: "8",
+    schoolName: "Trident Public School",
+    subject: "Mathematics",
+    examTitle: "Academic Battle 2026–2027",
+    district: "Muzaffarpur",
+    submittedAt: "2026-08-12"
+  }, "BAB001234");
+
+  showMessage("Sample preview है। यह वास्तविक exam record से जारी certificate नहीं है।");
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "admins": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": false
+      }
+    },
+
+    "schools": {
+      ".read": "auth != null && ((auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)",
+
+      "$schoolUid": {
+        ".read": "auth != null && (auth.uid === $schoolUid || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)",
+
+        "uid": {
+          ".write": "auth != null && (auth.uid === $schoolUid || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)"
+        },
+
+        "schoolName": {
+          ".write": "auth != null && (auth.uid === $schoolUid || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)"
+        },
+
+        "schoolCode": {
+          ".write": "auth != null && ((auth.uid === $schoolUid && !data.exists()) || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)"
+        },
+
+        "schoolType": {
+          ".write": "auth != null && ((auth.uid === $schoolUid && !data.exists()) || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)"
+        },
+
+        "medium": {
+          ".write": "auth != null && ((auth.uid === $schoolUid && !data.exists()) || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)"
+        },
+
+        "numberOfStudents": {
+          ".write": "auth != null && ((auth.uid === $schoolUid && !data.exists()) || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)"
+        },
+
+        "principalName": {
+          ".write": "auth != null && (auth.uid === $schoolUid || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)"
+        },
+
+        "principalMobile": {
+          ".write": "auth != null && ((auth.uid === $schoolUid && !data.exists()) || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)"
+        },
+
+        "schoolEmail": {
+          ".write": "auth != null && ((auth.uid === $schoolUid && !data.exists()) || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)"
+        },
+
+        "schoolContact": {
+          ".write": "auth != null && ((auth.uid === $schoolUid && !data.exists()) || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)"
+        },
+
+        "completeAddress": {
+          ".write": "auth != null && ((auth.uid === $schoolUid && !data.exists()) || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)"
+        },
+
+        "district": {
+          ".write": "auth != null && ((auth.uid === $schoolUid && !data.exists()) || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)"
+        },
+
+        "block": {
+          ".write": "auth != null && ((auth.uid === $schoolUid && !data.exists()) || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)"
+        },
+
+        "pinCode": {
+          ".write": "auth != null && ((auth.uid === $schoolUid && !data.exists()) || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)"
+        },
+
+        "coordinatorName": {
+          ".write": "auth != null && ((auth.uid === $schoolUid && !data.exists()) || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)"
+        },
+
+        "coordinatorMobile": {
+          ".write": "auth != null && ((auth.uid === $schoolUid && !data.exists()) || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)"
+        },
+
+        "coordinatorEmail": {
+          ".write": "auth != null && ((auth.uid === $schoolUid && !data.exists()) || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)"
+        },
+
+        "coordinatorDesignation": {
+          ".write": "auth != null && ((auth.uid === $schoolUid && !data.exists()) || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)"
+        },
+
+        "loginEmail": {
+          ".write": "auth != null && (auth.uid === $schoolUid || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)"
+        },
+
+        "registeredAt": {
+          ".write": "auth != null && ((auth.uid === $schoolUid && !data.exists()) || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)"
+        },
+
+        "status": {
+          ".write": "auth != null && ((auth.uid === $schoolUid && !data.exists() && newData.val() === 'active') || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)"
+        },
+
+        "studentRegistrations": {
+          "$studentId": {
+            ".write": "auth != null && (auth.uid === $schoolUid || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)",
+
+            ".validate": "!newData.exists() || (newData.hasChildren(['studentName','fatherName','className','session','schoolUid']) && newData.child('schoolUid').val() === $schoolUid)",
+
+            "status": {
+              ".validate": "!newData.exists() || (!data.exists() && newData.val() === 'pending') || newData.val() === data.val() || (auth != null && ((auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))"
+            },
+
+            "paymentStatus": {
+              ".validate": "!newData.exists() || newData.val() === data.val() || (auth != null && ((auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))"
+            }
+          }
+        }
+      }
+    },
+
+    "bulkPaymentRequests": {
+      ".read": "auth != null && ((auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)",
+
+      "$schoolUid": {
+        "$session": {
+          ".read": "auth != null && (auth.uid === $schoolUid || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)",
+
+          ".write": "auth != null && ((auth.uid === $schoolUid && (!data.exists() || data.child('status').val() !== 'approved') && newData.child('schoolUid').val() === auth.uid && newData.child('status').val() === 'pending') || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)",
+
+          ".validate": "!newData.exists() || (newData.hasChildren(['schoolUid','session','studentIds','studentCount','feePerStudent','totalAmount','utr','paidAt','status']) && newData.child('schoolUid').val() === $schoolUid && newData.child('session').val() === $session && newData.child('feePerStudent').val() === 170 && newData.child('studentCount').isNumber() && newData.child('studentCount').val() > 0 && newData.child('totalAmount').val() === newData.child('studentCount').val() * 170 && ((newData.child('status').val() === 'pending' && auth != null && auth.uid === $schoolUid) || (newData.child('status').val() === 'approved' && auth != null && ((auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true))))"
+        }
+      }
+    },
+
+    "studentRegistrations": {
+      ".read": "auth != null && ((auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)"
+    },
+
+    "admitCardSettings": {
+      "$session": {
+        ".read": "auth != null",
+        ".write": "auth != null && ((auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)"
+      }
+    },
+
+    "schoolAdmitCardSettings": {
+      "$schoolUid": {
+        ".read": "auth != null && (auth.uid === $schoolUid || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)",
+        ".write": "auth != null && ((auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)"
+      }
+    },
+
+    "schoolResultSettings": {
+      "$schoolUid": {
+        ".read": "auth != null && (auth.uid === $schoolUid || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)",
+        ".write": "auth != null && ((auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)"
+      }
+    },
+
+    "schoolResults": {
+      "$schoolUid": {
+        ".read": "auth != null && (auth.uid === $schoolUid || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)",
+        ".write": "auth != null && ((auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)"
+      }
+    },
+
+    "studentProfiles": {
+      "$schoolUid": {
+        ".read": "auth != null && (auth.uid === $schoolUid || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)",
+        ".write": "auth != null && (auth.uid === $schoolUid || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)"
+      }
+    },
+
+    "computerExamAttempts": {
+      "$schoolUid": {
+        ".read": "auth != null && (auth.uid === $schoolUid || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)",
+        ".write": "auth != null && (auth.uid === $schoolUid || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)"
+      }
+    },
+
+    "computerExamApprovals": {
+      "$schoolUid": {
+        ".read": "auth != null && (auth.uid === $schoolUid || (auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)",
+        ".write": "auth != null && ((auth.token.email === 'kaushalap455@gmail.com' && auth.token.email_verified === true) || root.child('admins').child(auth.uid).val() === true)"
+      }
+    }
+  }
+}

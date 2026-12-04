@@ -1,0 +1,1123 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Information and services for dashboard at Bihar Academic Battle.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1e3a8a">
+<title>School Dashboard | Bihar Academic Battle</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#172033;font:15px Arial,sans-serif}
+header{background:#1e3a8a;color:white;padding:16px}
+.head,main{max-width:1150px;margin:auto}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:18px;font-weight:bold}
+main{padding:20px 14px}
+.panel{background:white;border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:0 3px 15px #0000000b}
+h1,h2{color:#1e3a8a;margin-top:0}
+h1{font-size:24px}h2{font-size:19px}
+button{border:0;border-radius:8px;padding:10px 13px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+.primary{background:#1e3a8a;color:white}
+.secondary{background:#e2e8f0;color:#172033}
+.danger{background:#fee2e2;color:#991b1b}
+.logout{background:white;color:#1e3a8a}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.school-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.info{background:#f8fafc;padding:12px;border:1px solid #e2e8f0;border-radius:8px;overflow-wrap:anywhere}
+.info small{display:block;color:#64748b;margin-bottom:6px}
+.field label{display:block;font-weight:bold;font-size:13px;margin-bottom:6px}
+.field input,.field select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:white}
+.subjects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.subject{padding:10px;border:1px solid #e2e8f0;border-radius:8px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.session-row{display:flex;align-items:end;flex-wrap:wrap;gap:10px}
+.session-row .field{flex:1;min-width:200px}
+.pill{display:inline-block;padding:7px 10px;background:#e0e7ff;color:#1e3a8a;border-radius:20px;margin:8px 5px 0 0;font-size:13px;font-weight:bold}
+.release{padding:12px;border-radius:8px;background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;margin:12px 0;line-height:1.5;overflow-wrap:anywhere}
+.release.ready{background:#dcfce7;color:#166534;border-color:#bbf7d0}
+.hint{color:#64748b;font-size:13px;line-height:1.5}
+.message{display:none;padding:11px;margin-top:10px;border-radius:8px;overflow-wrap:anywhere}
+.message.success,.message.error{display:block}
+.message.success{background:#dcfce7;color:#166534}
+.message.error{background:#fee2e2;color:#991b1b}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:750px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid #e2e8f0;vertical-align:top}
+th{background:#f8fafc;font-size:12px}
+.mini{padding:7px 9px;font-size:12px;margin:2px}
+.status{background:#fef3c7;color:#92400e;padding:5px 8px;border-radius:15px;font-size:12px}
+.empty{text-align:center;padding:22px;color:#64748b}
+.profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.profile-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.resource-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;border-radius:9px;background:#1e3a8a;color:#fff;text-decoration:none;font-weight:bold;min-height:44px}
+.resource-link.alt{background:#0f766e}
+.resource-link:hover{filter:brightness(1.08)}
+.hidden{display:none!important}
+.card{max-width:800px;margin:0 auto;border:3px solid #1e3a8a;border-radius:12px;overflow:hidden;background:white}
+.card-head{text-align:center;padding:22px;background:#eff6ff;border-bottom:3px solid #f59e0b}
+.card-head h1{margin:5px}
+.card-details{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:20px}
+.card-details div{padding:10px;border:1px solid #e2e8f0;overflow-wrap:anywhere}
+.card-footer{display:flex;justify-content:space-between;margin:35px 20px 20px;gap:20px}
+.card-footer span{border-top:1px solid #334155;padding-top:7px}
+.receipt-card{max-width:760px;margin:12px auto;border:2px solid #1e3a8a;border-radius:12px;overflow:hidden;background:#fff}
+.receipt-head{padding:18px;text-align:center;background:#eff6ff;border-bottom:2px solid #f59e0b}
+.receipt-head h2{margin:5px 0;color:#1e3a8a}
+.receipt-number{font-weight:bold;color:#1e3a8a}
+.receipt-details{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:16px}
+.receipt-details div{padding:10px;border:1px solid #e2e8f0;border-radius:6px;overflow-wrap:anywhere}
+.receipt-total{margin:0 16px 16px;padding:14px;background:#dcfce7;color:#166534;border-radius:8px;font-size:20px;font-weight:bold;text-align:right}
+.receipt-foot{display:flex;justify-content:space-between;gap:20px;padding:20px}
+.receipt-foot span{border-top:1px solid #334155;padding-top:7px}
+@media print{
+ body.print-payment *{visibility:hidden!important}
+ body.print-payment #paymentReceiptPanel,body.print-payment #paymentReceiptPanel *{visibility:visible!important}
+ body.print-payment #paymentReceiptPanel{position:absolute;left:0;top:0;width:100%;display:block!important;box-shadow:none}
+ body.print-payment #paymentReceiptPanel .no-print{display:none!important}
+}
+@media(max-width:800px){.school-grid{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr 1fr}.subjects{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.grid,.school-grid,.profile-grid{grid-template-columns:1fr}.panel{padding:14px}.brand{font-size:14px}.card-details{grid-template-columns:1fr}}
+@media print{
+ header,.no-print,body>main>#loading,body>main>#pageError{display:none!important}
+ body{background:white}
+ main{margin:0;padding:0}
+ #admitCard{display:block!important;box-shadow:none}
+ #admitCard .panel{box-shadow:none;padding:0}
+ .card{max-width:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="head">
+    <div class="brand">🎓 BIHAR ACADEMIC BATTLE</div>
+    <button id="logoutBtn" class="logout" type="button">Logout</button>
+  </div>
+</header>
+
+<main>
+  <div id="loading" class="panel">⏳ School dashboard लोड हो रहा है...</div>
+  <div id="pageError" class="message error"></div>
+
+  <div id="page" class="hidden">
+    <section class="panel">
+      <h1>School Dashboard</h1>
+      <p>स्वागत है, <strong id="welcomeName">School</strong></p>
+      <div class="school-grid">
+        <div class="info"><small>School Name</small><strong id="schoolName">—</strong></div>
+        <div class="info"><small>School Code</small><strong id="schoolCode">—</strong></div>
+        <div class="info"><small>Status</small><strong id="schoolStatus">—</strong></div>
+        <div class="info"><small>Login Email</small><strong id="schoolEmail">—</strong></div>
+      </div>
+      <div>
+        <span class="pill">Session Students: <span id="studentCount">0</span></span>
+        <span class="pill">Session: <span id="sessionBadge">2026–2027</span></span>
+      </div>
+    </section>
+
+    <section class="panel no-print" id="schoolProfilePanel">
+      <h2>🏫 School Profile Update</h2>
+      <p class="hint">अपने स्कूल की जानकारी यहाँ अपडेट करें। School Code, Login Email और Account Status केवल Admin बदल सकता है।</p>
+      <form id="schoolProfileForm">
+        <div class="profile-grid">
+          <div class="field"><label for="profileSchoolName">School Name *</label><input id="profileSchoolName" maxlength="150" required></div>
+          <div class="field"><label for="profilePrincipalName">Principal / Director Name</label><input id="profilePrincipalName" maxlength="120"></div>
+          <div class="field"><label for="profileMobile">School Mobile Number</label><input id="profileMobile" type="tel" maxlength="15"></div>
+          <div class="field"><label for="profileWebsite">School Website</label><input id="profileWebsite" type="url" maxlength="200" placeholder="https://example.com"></div>
+          <div class="field"><label for="profileAddress">School Address</label><input id="profileAddress" maxlength="250"></div>
+          <div class="field"><label for="profileDistrict">District</label><input id="profileDistrict" maxlength="100"></div>
+          <div class="field"><label for="profileState">State</label><input id="profileState" maxlength="100"></div>
+        </div>
+        <div class="profile-actions">
+          <button class="primary" id="saveProfileBtn" type="submit">💾 Save Profile</button>
+          <button class="secondary" id="resetProfileBtn" type="button">Reset Changes</button>
+        </div>
+        <div id="profileMessage" class="message" role="status"></div>
+      </form>
+    </section>
+
+    <section class="panel no-print" id="studyResourcesPanel">
+      <h2>📚 Exam Study Resources</h2>
+      <p class="hint">पिछले वर्षों के प्रश्नपत्र और परीक्षा का सिलेबस यहाँ देखें। विद्यार्थी भी इन संसाधनों से तैयारी कर सकते हैं।</p>
+      <div class="actions">
+        <a class="resource-link" href="./previous-year-exam.html">📄 Previous Year Exam</a>
+        <a class="resource-link alt" href="./exam-syllabus.html">📘 Exam Syllabus</a>
+      </div>
+    </section>
+
+    <section class="panel no-print">
+      <h2>📅 Academic Session & Admit Card</h2>
+      <div class="session-row">
+        <div class="field">
+          <label for="sessionSelect">Academic Session</label>
+          <select id="sessionSelect">
+            <option value="2026-2027">2026–2027</option>
+            <option value="2027-2028">2027–2028</option>
+            <option value="2028-2029">2028–2029</option>
+            <option value="2029-2030">2029–2030</option>
+          </select>
+        </div>
+        <button class="primary" id="loadSessionBtn" type="button">Refresh</button>
+        <button class="secondary" id="printAllBtn" type="button">Print All Admit Cards</button>
+      </div>
+      <div id="releaseStatus" class="release">Release status जाँचा जा रहा है...</div>
+      <p class="hint">Admin के Publish करने पर Admit Card यहाँ उपलब्ध होगा।</p>
+      <div id="sessionMessage" class="message"></div>
+    </section>
+
+    <section class="panel no-print" id="formPanel">
+      <h2 id="formTitle">📝 विद्यार्थी Registration</h2>
+      <form id="studentForm">
+        <input type="hidden" id="studentId">
+        <div class="grid">
+          <div class="field"><label for="studentName">विद्यार्थी का नाम *</label><input id="studentName" maxlength="100" required></div>
+          <div class="field"><label for="fatherName">पिता/अभिभावक का नाम *</label><input id="fatherName" maxlength="100" required></div>
+          <div class="field"><label for="className">कक्षा *</label><select id="className" required><option value="">कक्षा चुनें</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></div>
+          <div class="field"><label for="rollNumber">Roll Number</label><input id="rollNumber" maxlength="30"></div>
+          <div class="field"><label for="dob">जन्मतिथि</label><input id="dob" type="date"></div>
+          <div class="field"><label for="gender">लिंग</label><select id="gender"><option value="">चुनें</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+          <div class="field"><label for="studentMobile">मोबाइल</label><input id="studentMobile" type="tel" maxlength="15"></div>
+          <div class="field"><label for="studentEmail">ईमेल</label><input id="studentEmail" type="email" maxlength="150"></div>
+          <div class="field"><label for="medium">माध्यम</label><select id="medium"><option value="">चुनें</option><option>Hindi</option><option>English</option><option>Urdu</option><option>Other</option></select></div>
+        </div>
+        <p><strong>Choose Your Battle Subjects *</strong></p>
+        <div class="subjects" id="subjects">
+          <label class="subject"><input type="checkbox" value="Bihar GK"> Bihar GK</label>
+          <label class="subject"><input type="checkbox" value="Mathematics"> Mathematics</label>
+          <label class="subject"><input type="checkbox" value="Science"> Science</label>
+          <label class="subject"><input type="checkbox" value="Computer"> Computer</label>
+          <label class="subject"><input type="checkbox" value="English"> English</label>
+          <label class="subject"><input type="checkbox" value="Hindi"> Hindi</label>
+          <label class="subject"><input type="checkbox" value="SST"> SST</label>
+          <label class="subject"><input type="checkbox" value="Drawing"> Drawing</label>
+        </div>
+        <div class="actions">
+          <button class="primary" id="submitBtn" type="submit">Submit Registration</button>
+          <button class="secondary" id="resetBtn" type="button">Clear Form</button>
+        </div>
+        <div id="formMessage" class="message" role="status"></div>
+      </form>
+    </section>
+
+    <section class="panel no-print">
+      <h2>👨‍🎓 Registered Students — <span id="tableSession">2026–2027</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>विद्यार्थी</th><th>कक्षा / रोल</th><th>Battle Subjects</th><th>स्थिति</th><th>Admit Card</th><th>Actions</th></tr></thead>
+          <tbody id="studentsBody"></tbody>
+        </table>
+      </div>
+      <div id="listMessage" class="message"></div>
+    </section>
+
+    <section class="panel no-print" id="bulkPaymentPanel">
+      <h2>💳 सभी विद्यार्थियों की एक साथ फीस जमा करें</h2>
+      <p class="hint">इस Session के सभी विद्यार्थियों की फीस ₹170 प्रति विद्यार्थी के हिसाब से जमा होगी। Submit करने के बाद Admin भुगतान जाँचकर Approve करेगा। अगर Admin payment delete कर दे तो यहाँ फिर से "Not Submitted" दिखेगा और दोबारा submit कर सकते हैं।</p>
+      <div class="school-grid">
+        <div class="info"><small>कुल विद्यार्थी</small><strong id="bulkStudentCount">0</strong></div>
+        <div class="info"><small>प्रति विद्यार्थी</small><strong>₹170</strong></div>
+        <div class="info"><small>कुल देय राशि</small><strong id="bulkTotalAmount">₹0</strong></div>
+        <div class="info"><small>Payment Status</small><strong id="bulkPaymentStatus">Not Submitted</strong></div>
+      </div>
+      <div class="actions">
+        <button class="primary" id="openPaymentReceiptBtn" type="button" disabled>🧾 View / Download Payment Receipt</button>
+      </div>
+      <div id="bulkPaymentBox" class="hidden">
+        <p><strong>PhonePe / Google Pay / UPI — Total Amount Pay करें</strong></p>
+        <p class="hint" style="text-align:center;margin-bottom:8px">
+          जितने विद्यार्थी register हैं, उतनी ही राशि QR में automatically लग जाएगी
+          (<strong>₹170 × students</strong>).
+        </p>
+        <div style="text-align:center;margin:10px 0 6px;font-size:22px;font-weight:bold;color:#1e3a8a" id="bulkPayAmountLabel">Pay ₹0</div>
+        <img id="bulkUpiQr" src="" alt="Dynamic UPI QR with total amount" width="280" height="280" style="display:block;width:min(100%,280px);height:auto;margin:8px auto 12px;border:1px solid #e2e8f0;border-radius:12px;background:#fff">
+        <div class="actions" style="justify-content:center;margin-top:4px">
+          <a id="bulkUpiPayLink" class="resource-link" href="#" target="_blank" rel="noopener">📱 UPI App में खोलें (Amount Fixed)</a>
+        </div>
+        <p class="hint" style="text-align:center;margin-top:10px">QR scan करें या ऊपर बटन दबाएँ — amount पहले से भरी होगी। Payment के बाद UTR / Transaction ID भरें।</p>
+        <div class="grid">
+          <div class="field"><label for="bulkUtr">UTR / Transaction ID *</label><input id="bulkUtr" maxlength="80" autocomplete="off" placeholder="UPI transaction reference"></div>
+          <div class="field"><label for="bulkPaidAt">Payment Date & Time *</label><input id="bulkPaidAt" type="datetime-local"></div>
+        </div>
+        <div class="actions"><button class="primary" id="bulkSubmitBtn" type="button">Submit Payment for Admin Approval</button></div>
+      </div>
+      <div id="bulkPaymentMessage" class="message" role="status"></div>
+    </section>
+
+    <section class="panel hidden" id="paymentReceiptPanel">
+      <h2>🧾 Bulk Payment Receipt</h2>
+      <p class="hint">Admin द्वारा payment approve होने के बाद आपकी फीस की receipt यहाँ उपलब्ध होगी। Admin delete कर दे तो receipt भी हट जाएगी।</p>
+      <div id="paymentReceiptContent"></div>
+      <div class="actions no-print">
+        <button class="primary" id="printPaymentReceiptBtn" type="button">⬇ Download Receipt (PDF)</button>
+        <button class="secondary" id="copyPaymentReceiptBtn" type="button">Copy Receipt Details</button>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="admitCard">
+      <div id="admitCardContent"></div>
+      <div class="actions no-print">
+        <button class="primary" id="printCardBtn" type="button">Print / Save PDF</button>
+        <button class="secondary" id="closeCardBtn" type="button">Close</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script type="module">
+import { auth, db } from "./firebase.js";
+import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
+import { ref, get, set, push, update, onValue } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-database.js";
+
+const $ = id => document.getElementById(id);
+const form = $("studentForm");
+
+let currentUser = null;
+let school = {};
+let allRegistrations = {};
+let registrations = {};
+let activeSession = $("sessionSelect").value;
+let admitCardsPublished = false;
+let currentReleaseSettings = {};
+let unsubStudents = null;
+let unsubSchoolRelease = null;
+let unsubGlobalRelease = null;
+let unsubBulkPayment = null;
+let latestPaymentRequest = null;
+
+function showMessage(id, text, type = "error") {
+  const el = $(id);
+  el.textContent = text;
+  el.className = "message " + type;
+}
+function clearMessage(id) {
+  $(id).textContent = "";
+  $(id).className = "message";
+}
+function fillSchoolProfile() {
+  $("profileSchoolName").value = school.schoolName || school.name || "";
+  $("profilePrincipalName").value = school.principalName || school.directorName || "";
+  $("profileMobile").value = school.mobile || school.phone || "";
+  $("profileWebsite").value = school.website || "";
+  $("profileAddress").value = school.address || "";
+  $("profileDistrict").value = school.district || "";
+  $("profileState").value = school.state || "";
+  clearMessage("profileMessage");
+}
+$("resetProfileBtn").addEventListener("click", fillSchoolProfile);
+
+$("schoolProfileForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  clearMessage("profileMessage");
+  if (!currentUser) return showMessage("profileMessage", "पहले Login करें।");
+  if (school.status && school.status !== "active") {
+    return showMessage("profileMessage", "School account active नहीं है। Admin से संपर्क करें।");
+  }
+
+  const schoolName = $("profileSchoolName").value.trim();
+  if (!schoolName) return showMessage("profileMessage", "School Name भरना आवश्यक है।");
+
+  const website = $("profileWebsite").value.trim();
+  if (website && !/^https?:\/\//i.test(website)) {
+    return showMessage("profileMessage", "Website URL https:// या http:// से शुरू होना चाहिए।");
+  }
+
+  const btn = $("saveProfileBtn");
+  btn.disabled = true;
+  try {
+    const profileUpdates = {
+      schoolName,
+      name: schoolName,
+      principalName: $("profilePrincipalName").value.trim(),
+      mobile: $("profileMobile").value.trim(),
+      website,
+      address: $("profileAddress").value.trim(),
+      district: $("profileDistrict").value.trim(),
+      state: $("profileState").value.trim(),
+      profileUpdatedAt: new Date().toISOString()
+    };
+
+    await update(ref(db, `schools/${currentUser.uid}`), profileUpdates);
+    school = { ...school, ...profileUpdates };
+    $("welcomeName").textContent = schoolName;
+    $("schoolName").textContent = schoolName;
+    showMessage("profileMessage", "School Profile सफलतापूर्वक अपडेट हो गई।", "success");
+  } catch (error) {
+    showMessage("profileMessage", friendlyError(error));
+  } finally {
+    btn.disabled = false;
+  }
+});
+function safeText(value) {
+  return value === undefined || value === null || value === "" ? "—" : String(value);
+}
+function sessionLabel(s) {
+  return String(s || "").replace("-", "–");
+}
+function sessionOf(s) {
+  return s.session || s.academicSession || "2026-2027";
+}
+function friendlyError(error) {
+  console.error(error);
+  const text = String(error?.message || "");
+  if (text.includes("PERMISSION_DENIED") || error?.code === "PERMISSION_DENIED") {
+    return "Firebase Permission Denied. Realtime Database Rules में school profile, studentRegistrations और Admit Card settings के read permissions जाँचें।";
+  }
+  if (error?.code === "auth/unauthorized-domain") {
+    return "Firebase Authentication → Settings → Authorized domains में अपनी Netlify domain और localhost जोड़ें।";
+  }
+  return text || "कार्य पूरा नहीं हुआ। Browser Console और Firebase Rules जाँचें।";
+}
+function selectedSubjects() {
+  return [...document.querySelectorAll("#subjects input:checked")].map(x => x.value);
+}
+
+function applySession() {
+  activeSession = $("sessionSelect").value;
+  $("sessionBadge").textContent = sessionLabel(activeSession);
+  $("tableSession").textContent = sessionLabel(activeSession);
+  registrations = {};
+  Object.entries(allRegistrations).forEach(([id, student]) => {
+    if (student && sessionOf(student) === activeSession) registrations[id] = student;
+  });
+  renderStudents();
+  resetForm();
+}
+
+function renderStudents() {
+  const body = $("studentsBody");
+  body.replaceChildren();
+  const rows = Object.entries(registrations);
+  $("studentCount").textContent = rows.length;
+  updateBulkPaymentSummary();
+
+  if (!rows.length) {
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
+    td.colSpan = 6;
+    td.className = "empty";
+    td.textContent = "इस Session में कोई विद्यार्थी नहीं है।";
+    tr.appendChild(td);
+    body.appendChild(tr);
+    return;
+  }
+
+  rows.forEach(([id, student]) => {
+    const tr = document.createElement("tr");
+    const cells = [
+      `${safeText(student.studentName)}\nअभिभावक: ${safeText(student.fatherName)}`,
+      `कक्षा: ${safeText(student.className)}\nरोल: ${safeText(student.rollNumber)}`,
+      Array.isArray(student.subjects) ? student.subjects.join(", ") : safeText(student.subjects),
+      safeText(student.status || "pending")
+    ];
+    cells.forEach(value => {
+      const td = document.createElement("td");
+      td.style.whiteSpace = "pre-line";
+      td.textContent = value;
+      tr.appendChild(td);
+    });
+
+    const cardTd = document.createElement("td");
+    const cardBtn = document.createElement("button");
+    cardBtn.type = "button";
+    cardBtn.className = "primary mini";
+    cardBtn.textContent = admitCardsPublished ? "View / Print" : "Not Released";
+    cardBtn.disabled = !admitCardsPublished;
+    cardBtn.addEventListener("click", () => showAdmitCard(id, student));
+    cardTd.appendChild(cardBtn);
+    tr.appendChild(cardTd);
+
+    const actions = document.createElement("td");
+    const edit = document.createElement("button");
+    edit.type = "button";
+    edit.className = "secondary mini";
+    edit.textContent = "Edit";
+    edit.addEventListener("click", () => editStudent(id, student));
+
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "danger mini";
+    del.textContent = "Delete";
+    del.addEventListener("click", () => deleteStudent(id));
+    actions.append(edit, del);
+    tr.appendChild(actions);
+    body.appendChild(tr);
+  });
+}
+
+function resetForm() {
+  form.reset();
+  $("studentId").value = "";
+  $("formTitle").textContent = "📝 विद्यार्थी Registration";
+  $("submitBtn").textContent = "Submit Registration";
+  clearMessage("formMessage");
+}
+
+function editStudent(id, student) {
+  $("studentId").value = id;
+  $("studentName").value = student.studentName || "";
+  $("fatherName").value = student.fatherName || "";
+  $("className").value = String(student.className || "");
+  $("rollNumber").value = student.rollNumber || "";
+  $("dob").value = student.dob || "";
+  $("gender").value = student.gender || "";
+  $("studentMobile").value = student.studentMobile || "";
+  $("studentEmail").value = student.studentEmail || "";
+  $("medium").value = student.medium || "";
+
+  document.querySelectorAll("#subjects input").forEach(el => {
+    el.checked = Array.isArray(student.subjects) && student.subjects.includes(el.value);
+  });
+
+  $("formTitle").textContent = "✏️ विद्यार्थी Registration Edit";
+  $("submitBtn").textContent = "Update Registration";
+  $("formPanel").scrollIntoView({behavior:"smooth"});
+}
+
+$("resetBtn").addEventListener("click", resetForm);
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  clearMessage("formMessage");
+
+  if (!currentUser) return showMessage("formMessage", "पहले Login करें।");
+  if (school.status && school.status !== "active") {
+    return showMessage("formMessage", "School account active नहीं है।");
+  }
+
+  const subjects = selectedSubjects();
+  if (!subjects.length) return showMessage("formMessage", "कम से कम एक Battle Subject चुनें।");
+
+  const btn = $("submitBtn");
+  btn.disabled = true;
+
+  try {
+    const editingId = $("studentId").value;
+    const old = editingId ? allRegistrations[editingId] : null;
+    if (editingId && !old) throw new Error("Student record नहीं मिला। Page refresh करें।");
+
+    const now = new Date().toISOString();
+    const record = {
+      studentName: $("studentName").value.trim(),
+      fatherName: $("fatherName").value.trim(),
+      className: $("className").value,
+      rollNumber: $("rollNumber").value.trim(),
+      dob: $("dob").value,
+      gender: $("gender").value,
+      studentMobile: $("studentMobile").value.trim(),
+      studentEmail: $("studentEmail").value.trim(),
+      medium: $("medium").value,
+      subjects,
+      session: activeSession,
+      academicSession: activeSession,
+      schoolUid: currentUser.uid,
+      schoolName: school.schoolName || school.name || "",
+      schoolCode: school.schoolCode || "",
+      status: old?.status || "pending",
+      createdAt: old?.createdAt || now,
+      updatedAt: now
+    };
+
+    const studentRef = editingId
+      ? ref(db, `schools/${currentUser.uid}/studentRegistrations/${editingId}`)
+      : push(ref(db, `schools/${currentUser.uid}/studentRegistrations`));
+
+    record.studentId = studentRef.key;
+    await set(studentRef, record);
+    showMessage("formMessage", editingId ? "Student record update हो गया।" : "Registration सफलतापूर्वक सेव हुआ।", "success");
+    resetForm();
+  } catch (error) {
+    showMessage("formMessage", friendlyError(error));
+  } finally {
+    btn.disabled = false;
+    btn.textContent = $("studentId").value ? "Update Registration" : "Submit Registration";
+  }
+});
+
+async function deleteStudent(id) {
+  const student = registrations[id];
+  if (!student || !currentUser) return;
+  if (!confirm((student.studentName || "इस विद्यार्थी") + " का registration delete करें?")) return;
+
+  try {
+    await set(ref(db, `schools/${currentUser.uid}/studentRegistrations/${id}`), null);
+    showMessage("listMessage", "Registration delete हो गया।", "success");
+  } catch (error) {
+    showMessage("listMessage", friendlyError(error));
+  }
+}
+
+// Bulk UPI fee submission: records remain pending until Admin approves.
+const BULK_FEE_PER_STUDENT = 170;
+// >>> अपना UPI ID यहाँ डालें (यही QR और Pay button में amount के साथ जाएगा) <<<
+const UPI_PAYEE_VPA = "kaushal851127@ybl";          // e.g. 9876543210@ybl / school@okaxis
+const UPI_PAYEE_NAME = "Bihar Academic Battle"; // Account / merchant display name
+let activeBulkRequest = null;
+
+function buildUpiUri(amount) {
+  const am = Number(amount);
+  const params = new URLSearchParams({
+    pa: UPI_PAYEE_VPA,
+    pn: UPI_PAYEE_NAME,
+    cu: "INR",
+    tn: "BAB School Fee " + (activeSession || "")
+  });
+  if (Number.isFinite(am) && am > 0) params.set("am", am.toFixed(2));
+  return "upi://pay?" + params.toString();
+}
+
+function refreshUpiQr(totalAmount) {
+  const amount = Number(totalAmount) || 0;
+  const label = $("bulkPayAmountLabel");
+  if (label) label.textContent = "Pay ₹" + amount.toLocaleString("en-IN");
+
+  const uri = buildUpiUri(amount);
+  const payLink = $("bulkUpiPayLink");
+  if (payLink) {
+    payLink.href = uri;
+    payLink.textContent = amount > 0
+      ? "📱 UPI App में खोलें — ₹" + amount.toLocaleString("en-IN")
+      : "📱 UPI App में खोलें";
+  }
+
+  const qrImg = $("bulkUpiQr");
+  if (qrImg) {
+    // Dynamic QR: amount fixed in the UPI string so PhonePe/GPay shows correct total
+    const qrApi = "https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=8&data=" + encodeURIComponent(uri);
+    qrImg.src = qrApi;
+    qrImg.alt = "UPI QR for ₹" + amount;
+  }
+}
+
+function receiptValue(value) {
+  return value === undefined || value === null || value === "" ? "—" : String(value);
+}
+
+function resetBulkPaymentUI() {
+  latestPaymentRequest = null;
+  activeBulkRequest = null;
+  $("bulkPaymentStatus").textContent = "Not Submitted";
+  const openBtn = $("openPaymentReceiptBtn");
+  if (openBtn) openBtn.disabled = true;
+  $("paymentReceiptPanel").classList.add("hidden");
+  $("paymentReceiptContent").replaceChildren();
+  const submitBtn = $("bulkSubmitBtn");
+  if (submitBtn) {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Submit Payment for Admin Approval";
+  }
+  clearMessage("bulkPaymentMessage");
+}
+
+function renderPaymentReceipt(request) {
+  latestPaymentRequest = request || null;
+  const panel = $("paymentReceiptPanel");
+  const content = $("paymentReceiptContent");
+  content.replaceChildren();
+  const receipt = request?.receipt;
+  const approved = request?.status === "approved" || receipt?.status === "approved";
+  const openBtn = $("openPaymentReceiptBtn");
+  if (openBtn) openBtn.disabled = !approved || !receipt;
+
+  // Request deleted / missing → fully reset UI
+  if (!request) {
+    resetBulkPaymentUI();
+    return;
+  }
+
+  if (!approved || !receipt) {
+    panel.classList.add("hidden");
+    return;
+  }
+
+  const card = document.createElement("article");
+  card.className = "receipt-card";
+  const head = document.createElement("div");
+  head.className = "receipt-head";
+  const title = document.createElement("h2");
+  title.textContent = "BIHAR ACADEMIC BATTLE";
+  const subtitle = document.createElement("strong");
+  subtitle.textContent = "SCHOOL BULK PAYMENT RECEIPT";
+  const number = document.createElement("p");
+  number.className = "receipt-number";
+  number.textContent = "Receipt No.: " + receiptValue(receipt.receiptNo || request.receiptNo);
+  head.append(title, subtitle, number);
+
+  const details = document.createElement("div");
+  details.className = "receipt-details";
+  const fields = [
+    ["School Name", receipt.schoolName || request.schoolName || school.schoolName || school.name],
+    ["School Code", receipt.schoolCode || request.schoolCode || school.schoolCode],
+    ["Academic Session", receipt.session || request.session || activeSession],
+    ["Students Count", receipt.studentCount ?? request.studentCount],
+    ["Fee per Student", "₹" + Number(receipt.feePerStudent ?? request.feePerStudent ?? BULK_FEE_PER_STUDENT).toLocaleString("en-IN")],
+    ["UTR / Transaction ID", receipt.utr || request.utr],
+    ["Payment Date", receipt.paidAt || request.paidAt],
+    ["Approved At", receipt.approvedAt],
+    ["Approved By", receipt.approvedBy],
+    ["Payment Status", "PAID / APPROVED"]
+  ];
+  fields.forEach(([label, value]) => {
+    const cell = document.createElement("div");
+    const strong = document.createElement("strong");
+    strong.textContent = label + ": ";
+    cell.append(strong, document.createTextNode(receiptValue(value)));
+    details.appendChild(cell);
+  });
+  const total = document.createElement("div");
+  total.className = "receipt-total";
+  total.textContent = "Amount Received: ₹" + Number(receipt.amountReceived ?? receipt.totalAmount ?? request.totalAmount ?? 0).toLocaleString("en-IN");
+  const foot = document.createElement("div");
+  foot.className = "receipt-foot";
+
+  card.append(head, details, total, foot);
+  content.appendChild(card);
+  panel.classList.remove("hidden");
+}
+
+function watchBulkPaymentReceipt() {
+  if (unsubBulkPayment) unsubBulkPayment();
+  if (!currentUser) return;
+  const requestPath = `bulkPaymentRequests/${currentUser.uid}/${activeSession}`;
+  unsubBulkPayment = onValue(ref(db, requestPath), snapshot => {
+    const request = snapshot.exists() ? snapshot.val() : null;
+    activeBulkRequest = request;
+    renderPaymentReceipt(request);
+
+    if (!request) {
+      // Admin deleted the payment request — reset everything
+      $("bulkPaymentStatus").textContent = "Not Submitted";
+      const submitBtn = $("bulkSubmitBtn");
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Payment for Admin Approval";
+      }
+      clearMessage("bulkPaymentMessage");
+      updateBulkPaymentSummary();
+      return;
+    }
+
+    const status = (request.status || "pending").toLowerCase();
+    if (status === "approved") {
+      $("bulkPaymentStatus").textContent = "Approved";
+    } else if (status === "rejected") {
+      $("bulkPaymentStatus").textContent = "Rejected";
+    } else {
+      $("bulkPaymentStatus").textContent = "Pending Approval";
+    }
+
+    const submitBtn = $("bulkSubmitBtn");
+    if (submitBtn) {
+      // Only allow re-submit when not pending/approved
+      if (status === "pending" || status === "approved") {
+        submitBtn.disabled = true;
+        submitBtn.textContent = status === "approved" ? "Already Approved" : "Request Submitted";
+      } else {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Payment for Admin Approval";
+      }
+    }
+    updateBulkPaymentSummary();
+  }, error => showMessage("bulkPaymentMessage", friendlyError(error)));
+}
+
+function paymentReceiptPlainText() {
+  const request = latestPaymentRequest;
+  const receipt = request?.receipt;
+  if (!receipt) return "";
+  return [
+    "BIHAR ACADEMIC BATTLE - SCHOOL BULK PAYMENT RECEIPT",
+    "Receipt No.: " + receiptValue(receipt.receiptNo || request.receiptNo),
+    "School: " + receiptValue(receipt.schoolName || request.schoolName || school.schoolName),
+    "School Code: " + receiptValue(receipt.schoolCode || request.schoolCode || school.schoolCode),
+    "Session: " + receiptValue(receipt.session || request.session || activeSession),
+    "Students: " + receiptValue(receipt.studentCount ?? request.studentCount),
+    "Fee per Student: ₹" + Number(receipt.feePerStudent ?? request.feePerStudent ?? BULK_FEE_PER_STUDENT).toLocaleString("en-IN"),
+    "UTR: " + receiptValue(receipt.utr || request.utr),
+    "Payment Date: " + receiptValue(receipt.paidAt || request.paidAt),
+    "Approved At: " + receiptValue(receipt.approvedAt),
+    "Amount Received: ₹" + Number(receipt.amountReceived ?? receipt.totalAmount ?? request.totalAmount ?? 0).toLocaleString("en-IN"),
+    "Status: PAID / APPROVED"
+  ].join("\n");
+}
+
+$("openPaymentReceiptBtn").addEventListener("click", () => {
+  if (!latestPaymentRequest?.receipt) return alert("Admin approval के बाद receipt उपलब्ध होगी।");
+  $("paymentReceiptPanel").classList.remove("hidden");
+  $("paymentReceiptPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+$("printPaymentReceiptBtn").addEventListener("click", () => {
+  if (!latestPaymentRequest?.receipt) return alert("Approved receipt अभी उपलब्ध नहीं है।");
+  document.body.classList.add("print-payment");
+  window.print();
+  setTimeout(() => document.body.classList.remove("print-payment"), 500);
+});
+$("copyPaymentReceiptBtn").addEventListener("click", async () => {
+  const text = paymentReceiptPlainText();
+  if (!text) return alert("Approved receipt अभी उपलब्ध नहीं है।");
+  try {
+    await navigator.clipboard.writeText(text);
+    alert("Receipt details copy हो गईं।");
+  } catch {
+    alert(text);
+  }
+});
+
+function updateBulkPaymentSummary() {
+  const rows = Object.entries(registrations);
+  const count = rows.length;
+  const total = count * BULK_FEE_PER_STUDENT;
+  $("bulkStudentCount").textContent = String(count);
+  $("bulkTotalAmount").textContent = "₹" + total.toLocaleString("en-IN");
+  $("bulkPaymentBox").classList.toggle("hidden", count === 0);
+
+  // Dynamic QR / UPI link with exact total for current student count
+  if (count > 0) refreshUpiQr(total);
+
+  // Prefer live bulkPaymentRequests node over stale student paymentStatus flags
+  if (activeBulkRequest) {
+    const status = (activeBulkRequest.status || "pending").toLowerCase();
+    $("bulkPaymentStatus").textContent =
+      status === "approved" ? "Approved" :
+      status === "rejected" ? "Rejected" :
+      "Pending Approval";
+    return;
+  }
+
+  // No request exists (deleted or never submitted)
+  $("bulkPaymentStatus").textContent = "Not Submitted";
+}
+
+$("bulkSubmitBtn").addEventListener("click", async () => {
+  const rows = Object.entries(registrations);
+  if (!currentUser || !rows.length) return showMessage("bulkPaymentMessage", "पहले कम से कम एक विद्यार्थी का registration जोड़ें।");
+  const utr = $("bulkUtr").value.trim();
+  const paidAt = $("bulkPaidAt").value;
+  if (!/^[A-Za-z0-9-]{6,80}$/.test(utr)) return showMessage("bulkPaymentMessage", "सही UTR / Transaction ID दर्ज करें।");
+  if (!paidAt) return showMessage("bulkPaymentMessage", "Payment की तारीख और समय दर्ज करें।");
+  if (!confirm(rows.length + " विद्यार्थियों के लिए कुल ₹" + (rows.length * BULK_FEE_PER_STUDENT).toLocaleString("en-IN") + " की payment request भेजें?")) return;
+
+  const btn = $("bulkSubmitBtn");
+  btn.disabled = true;
+  try {
+    const existingPending = await get(ref(db, `bulkPaymentRequests/${currentUser.uid}/${activeSession}`));
+    if (existingPending.exists()) {
+      const st = (existingPending.val().status || "").toLowerCase();
+      if (st === "pending" || st === "approved") {
+        throw new Error("इस Session की payment request पहले से submit हो चुकी है।");
+      }
+    }
+    const requestRef = ref(db, `bulkPaymentRequests/${currentUser.uid}/${activeSession}`);
+    const request = {
+      schoolUid: currentUser.uid,
+      schoolName: school.schoolName || school.name || "",
+      schoolCode: school.schoolCode || "",
+      session: activeSession,
+      studentIds: rows.map(([id]) => id),
+      studentCount: rows.length,
+      feePerStudent: BULK_FEE_PER_STUDENT,
+      totalAmount: rows.length * BULK_FEE_PER_STUDENT,
+      utr,
+      paidAt,
+      status: "pending",
+      submittedAt: new Date().toISOString()
+    };
+    await set(requestRef, request);
+
+    const updates = {};
+    rows.forEach(([id]) => {
+      updates[`schools/${currentUser.uid}/studentRegistrations/${id}/bulkPaymentRequestId`] = currentUser.uid + "_" + activeSession;
+      updates[`schools/${currentUser.uid}/studentRegistrations/${id}/paymentStatus`] = "pending";
+    });
+    await update(ref(db), updates);
+
+    showMessage("bulkPaymentMessage", "Payment request Admin approval के लिए submit हो गई है। Approval तक विद्यार्थी Confirm नहीं होंगे।", "success");
+    $("bulkPaymentStatus").textContent = "Pending Approval";
+    btn.textContent = "Request Submitted";
+  } catch (error) {
+    showMessage("bulkPaymentMessage", friendlyError(error));
+    btn.disabled = false;
+  }
+});
+
+/* दोनों सम्भावित release paths को listen करें */
+function watchReleaseStatus() {
+  if (unsubSchoolRelease) unsubSchoolRelease();
+  if (unsubGlobalRelease) unsubGlobalRelease();
+
+  admitCardsPublished = false;
+  currentReleaseSettings = {};
+  $("releaseStatus").className = "release";
+  $("releaseStatus").textContent = "Admin की release setting जाँची जा रही है...";
+  renderStudents();
+
+  let schoolSetting = null;
+  let globalSetting = null;
+
+  function updateRelease() {
+    // Support both shapes: status==="published" (admin dashboard) and published===true
+    const isPublished = (s) => s && (s.published === true || s.status === "published");
+
+    const chosen =
+      isPublished(schoolSetting) ? schoolSetting :
+      isPublished(globalSetting) ? globalSetting : null;
+
+    if (chosen) {
+      currentReleaseSettings = chosen;
+      admitCardsPublished = true;
+      $("releaseStatus").className = "release ready";
+      $("releaseStatus").textContent =
+        `✅ Admit Card जारी है | Session: ${sessionLabel(activeSession)} | Exam Date: ${chosen.examDate || "—"} | Centre: ${chosen.examCentre || "—"}`;
+    } else {
+      currentReleaseSettings = {};
+      admitCardsPublished = false;
+      $("releaseStatus").className = "release";
+      $("releaseStatus").textContent =
+        `⏳ Session ${sessionLabel(activeSession)} का Admit Card Admin ने अभी Publish नहीं किया है।`;
+    }
+    renderStudents();
+  }
+
+  unsubSchoolRelease = onValue(
+    ref(db, `schoolAdmitCardSettings/${currentUser.uid}/${activeSession}`),
+    snap => {
+      schoolSetting = snap.val();
+      updateRelease();
+    },
+    error => showMessage("sessionMessage", friendlyError(error))
+  );
+
+  unsubGlobalRelease = onValue(
+    ref(db, `admitCardSettings/${activeSession}`),
+    snap => {
+      globalSetting = snap.val();
+      updateRelease();
+    },
+    error => {
+      console.warn("Global admit-card setting not available:", error);
+      updateRelease();
+    }
+  );
+}
+
+function showAdmitCard(id, student) {
+  if (!admitCardsPublished) {
+    return showMessage("sessionMessage", "Admit Card अभी Publish नहीं हुआ है।");
+  }
+
+  const article = document.createElement("article");
+  article.className = "card";
+
+  const header = document.createElement("div");
+  header.className = "card-head";
+  const title = document.createElement("h1");
+  title.textContent = "🎓 BIHAR ACADEMIC BATTLE";
+  const subtitle = document.createElement("h2");
+  subtitle.textContent = "STUDENT ADMIT CARD";
+  const session = document.createElement("p");
+  session.textContent = `Academic Session: ${sessionLabel(activeSession)}`;
+  const exam = document.createElement("p");
+  exam.textContent = `Exam Date: ${currentReleaseSettings.examDate || "—"} | Exam Centre: ${currentReleaseSettings.examCentre || "—"}`;
+  header.append(title, subtitle, session, exam);
+
+  const grid = document.createElement("div");
+  grid.className = "card-details";
+
+  const fields = [
+    ["Student Name", student.studentName],
+    ["Admit Card ID", id],
+    ["Father / Guardian", student.fatherName],
+    ["Class", student.className],
+    ["Roll Number", student.rollNumber],
+    ["Date of Birth", student.dob],
+    ["School", school.schoolName || school.name],
+    ["School Code", school.schoolCode],
+    ["Battle Subjects", Array.isArray(student.subjects) ? student.subjects.join(", ") : student.subjects]
+  ];
+
+  fields.forEach(([label, value]) => {
+    const cell = document.createElement("div");
+    const b = document.createElement("strong");
+    b.textContent = label + ": ";
+    cell.append(b, document.createTextNode(safeText(value)));
+    if (label === "Battle Subjects") cell.style.gridColumn = "1 / -1";
+    grid.appendChild(cell);
+  });
+
+  const footer = document.createElement("div");
+  footer.className = "card-footer";
+  ["School Seal", "Authorized Signature"].forEach(text => {
+    const span = document.createElement("span");
+    span.textContent = text;
+    footer.appendChild(span);
+  });
+
+  article.append(header, grid, footer);
+  $("admitCardContent").replaceChildren(article);
+  $("admitCard").classList.remove("hidden");
+  $("admitCard").scrollIntoView({behavior:"smooth"});
+}
+
+$("printCardBtn").addEventListener("click", () => window.print());
+$("closeCardBtn").addEventListener("click", () => $("admitCard").classList.add("hidden"));
+
+$("printAllBtn").addEventListener("click", () => {
+  if (!admitCardsPublished) {
+    return showMessage("sessionMessage", "Admin ने Admit Card अभी Publish नहीं किया है।");
+  }
+
+  const rows = Object.entries(registrations);
+  if (!rows.length) return showMessage("sessionMessage", "इस session में विद्यार्थी नहीं हैं।");
+
+  const win = window.open("", "_blank");
+  if (!win) return showMessage("sessionMessage", "Popup blocked है। इस site के लिए popups allow करें।");
+
+  const doc = win.document;
+  doc.open();
+  doc.write(`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Admit Cards</title>
+  <style>
+  body{font:14px Arial;padding:15px;color:#172033}
+  .toolbar{text-align:center;margin-bottom:20px}
+  .card{border:2px solid #1e3a8a;margin:0 auto 18px;padding:18px;max-width:800px;break-after:page}
+  h1,h2{text-align:center;color:#1e3a8a}
+  .details{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .details div{padding:9px;border:1px solid #ddd;overflow-wrap:anywhere}
+  .wide{grid-column:1/-1}
+  footer{display:flex;justify-content:space-between;margin:40px 10px 10px}
+  footer span{border-top:1px solid #333;padding-top:7px}
+  button{padding:10px 15px;background:#1e3a8a;color:white;border:0}
+  @page{size:A4;margin:10mm}
+  @media print{.toolbar{display:none}.card{max-width:none;min-height:240mm}.card:last-child{break-after:auto}}
+  </style></head><body>`);
+
+  const toolbar = doc.createElement("div");
+  toolbar.className = "toolbar";
+  const button = doc.createElement("button");
+  button.textContent = "Print / Save all as PDF";
+  button.onclick = () => win.print();
+  toolbar.appendChild(button);
+  doc.body.appendChild(toolbar);
+
+  rows.forEach(([id, student]) => {
+    const card = doc.createElement("article");
+    card.className = "card";
+    const h1 = doc.createElement("h1");
+    h1.textContent = "🎓 BIHAR ACADEMIC BATTLE";
+    const h2 = doc.createElement("h2");
+    h2.textContent = "STUDENT ADMIT CARD";
+    const session = doc.createElement("p");
+    session.textContent = `Academic Session: ${sessionLabel(activeSession)}`;
+    const exam = doc.createElement("p");
+    exam.textContent = `Exam Date: ${currentReleaseSettings.examDate || "—"} | Exam Centre: ${currentReleaseSettings.examCentre || "—"}`;
+    const schoolLine = doc.createElement("p");
+    schoolLine.textContent = `School: ${school.schoolName || school.name || "—"} | Code: ${school.schoolCode || "—"}`;
+    const grid = doc.createElement("div");
+    grid.className = "details";
+
+    [
+      ["Student Name", student.studentName],
+      ["Admit Card ID", id],
+      ["Father / Guardian", student.fatherName],
+      ["Class", student.className],
+      ["Roll Number", student.rollNumber],
+      ["Date of Birth", student.dob],
+      ["Battle Subjects", Array.isArray(student.subjects) ? student.subjects.join(", ") : student.subjects]
+    ].forEach(([label, value]) => {
+      const cell = doc.createElement("div");
+      if (label === "Battle Subjects") cell.className = "wide";
+      const b = doc.createElement("strong");
+      b.textContent = label + ": ";
+      cell.append(b, doc.createTextNode(safeText(value)));
+      grid.appendChild(cell);
+    });
+
+    const footer = doc.createElement("footer");
+    ["School Seal", "Authorized Signature"].forEach(label => {
+      const span = doc.createElement("span");
+      span.textContent = label;
+      footer.appendChild(span);
+    });
+
+    card.append(h1, h2, session, exam, schoolLine, grid, footer);
+    doc.body.appendChild(card);
+  });
+
+  doc.close();
+});
+
+function loadSessionData() {
+  applySession();
+  watchReleaseStatus();
+  watchBulkPaymentReceipt();
+  $("admitCard").classList.add("hidden");
+}
+$("loadSessionBtn").addEventListener("click", loadSessionData);
+$("sessionSelect").addEventListener("change", loadSessionData);
+
+$("logoutBtn").addEventListener("click", async () => {
+  try {
+    if (unsubStudents) unsubStudents();
+    if (unsubSchoolRelease) unsubSchoolRelease();
+    if (unsubGlobalRelease) unsubGlobalRelease();
+    if (unsubBulkPayment) unsubBulkPayment();
+    await signOut(auth);
+    location.replace("./login.html");
+  } catch (error) {
+    alert("Logout failed: " + (error?.message || error));
+  }
+});
+
+onAuthStateChanged(auth, async user => {
+  if (!user) {
+    location.replace("./login.html");
+    return;
+  }
+
+  currentUser = user;
+
+  try {
+    const snap = await get(ref(db, `schools/${user.uid}`));
+    if (!snap.exists()) {
+      throw new Error("schools/" + user.uid + " पर स्कूल प्रोफाइल नहीं मिला। School profile का key Firebase Auth UID के बराबर होना चाहिए।");
+    }
+
+    school = snap.val();
+    fillSchoolProfile();
+
+    if (school.status && school.status !== "active") {
+      throw new Error("School account active नहीं है। Admin से संपर्क करें।");
+    }
+
+    $("welcomeName").textContent = school.schoolName || school.name || user.email || "School";
+    $("schoolName").textContent = school.schoolName || school.name || "—";
+    $("schoolCode").textContent = school.schoolCode || "—";
+    $("schoolStatus").textContent = school.status || "active";
+    $("schoolEmail").textContent = school.loginEmail || user.email || "—";
+
+    $("loading").classList.add("hidden");
+    $("pageError").className = "message";
+    $("page").classList.remove("hidden");
+
+    if (unsubStudents) unsubStudents();
+
+    unsubStudents = onValue(
+      ref(db, `schools/${user.uid}/studentRegistrations`),
+      snapshot => {
+        allRegistrations = snapshot.val() || {};
+        applySession();
+      },
+      error => showMessage("listMessage", friendlyError(error))
+    );
+
+    watchReleaseStatus();
+    watchBulkPaymentReceipt();
+  } catch (error) {
+    $("loading").classList.add("hidden");
+    showMessage("pageError", friendlyError(error));
+  }
+});
+</script>
+</body>
+</html>

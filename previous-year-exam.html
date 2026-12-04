@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1e3a8a">
+<title>Previous Year Exam | Bihar Academic Battle</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#172033;font:15px Arial,sans-serif}header{background:#1e3a8a;color:white;padding:16px}.head,main{max-width:1100px;margin:auto}.head{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:bold}main{padding:20px 14px}.panel{background:white;border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:0 3px 15px #0000000b}h1,h2{color:#1e3a8a;margin-top:0}h1{font-size:24px}.hint{color:#64748b;font-size:13px;line-height:1.5}.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}label{display:block;font-weight:bold;font-size:13px;margin-bottom:6px}select,input{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;background:white;font:inherit}button,.back{border:0;border-radius:8px;padding:10px 14px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}button{background:#1e3a8a;color:white}.back{background:white;color:#1e3a8a}.resource-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.resource{border:1px solid #e2e8f0;border-radius:10px;padding:15px;background:#fff}.resource h3{margin:0 0 8px;color:#1e3a8a;font-size:17px}.meta{color:#64748b;font-size:13px;line-height:1.6}.desc{white-space:pre-wrap;line-height:1.55}.download{display:inline-block;margin-top:12px;background:#0f766e;color:white;text-decoration:none;padding:9px 12px;border-radius:7px;font-weight:bold}.empty{text-align:center;color:#64748b;padding:30px 12px;border:1px dashed #cbd5e1;border-radius:10px}.error{color:#991b1b;background:#fee2e2;padding:12px;border-radius:8px;display:none}.error.show{display:block}.hidden{display:none!important}.top-actions{display:flex;gap:8px;flex-wrap:wrap}@media(max-width:650px){.filters,.resource-list{grid-template-columns:1fr}.panel{padding:15px}h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="brand">🎓 BIHAR ACADEMIC BATTLE</div><a class="back" href="./dashboard.html">← Dashboard</a></div></header>
+<main>
+<section class="panel"><h1>📄 Previous Year Exam Papers</h1><p class="hint">School account से login करके उपलब्ध exam resources देखें। Class और subject चुनकर सूची filter करें।</p>
+<div class="top-actions"><button id="reloadBtn" type="button">↻ Refresh</button><span id="loginStatus" class="hint" style="align-self:center">Login जाँचा जा रहा है...</span></div>
+</section>
+<section class="panel"><div class="filters">
+<div><label for="classFilter">कक्षा</label><select id="classFilter"><option value="">सभी कक्षाएँ</option><option value="1">Class 1</option><option value="2">Class 2</option><option value="3">Class 3</option><option value="4">Class 4</option><option value="5">Class 5</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option><option value="11">Class 11</option><option value="12">Class 12</option></select></div>
+<div><label for="subjectFilter">विषय</label><select id="subjectFilter"><option value="">सभी विषय</option><option>Mathematics</option><option>Science</option><option>English</option><option>Hindi</option><option>SST</option><option>Computer</option><option>Bihar GK</option><option>Drawing</option></select></div>
+<div><label for="searchFilter">Search</label><input id="searchFilter" placeholder="Title / year / topic खोजें"></div>
+</div></section>
+<div id="pageError" class="error"></div>
+<section class="panel"><h2>Available Previous Year Papers</h2><div id="resourceList" class="resource-list"><div class="empty">⏳ Data लोड हो रहा है...</div></div></section>
+<section class="panel"><p class="hint">नोट: यदि यहाँ कोई सामग्री नहीं दिख रही है, तो Admin से संबंधित exam PDF / syllabus Firebase Database में publish करवाएँ।</p></section>
+</main>
+<script type="module">
+import { auth, db } from "./firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
+import { ref, get } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-database.js";
+const $ = id => document.getElementById(id);
+let records = [];
+let currentUser = null;
+const DATA_PATH = "previousYearExams";
+function normalizeRows(value) {
+  if (!value || typeof value !== "object") return [];
+  const rows=[];
+  function walk(node, path=[]) {
+    if (!node || typeof node !== "object") return;
+    const isRecord = !Array.isArray(node) && (node.title || node.name || node.fileUrl || node.pdfUrl || node.url || node.description || node.content || node.topics || node.chapters);
+    if (isRecord) { rows.push({...node, _path:path.join(" / ")}); return; }
+    Object.entries(node).forEach(([key,child])=>walk(child,[...path,key]));
+  }
+  walk(value);
+  return rows;
+}
+function valueOf(item, keys, fallback="") {
+  for (const key of keys) if (item[key] !== undefined && item[key] !== null && item[key] !== "") return item[key];
+  return fallback;
+}
+function safeLink(url) {
+  if (typeof url !== "string") return "";
+  try { const u=new URL(url,location.href); return ["http:","https:"].includes(u.protocol) ? u.href : ""; } catch { return ""; }
+}
+function render() {
+  const cls=$("classFilter").value, subject=$("subjectFilter").value, q=$("searchFilter").value.trim().toLowerCase();
+  const filtered=records.filter(item=>{
+    const itemClass=String(valueOf(item,["className","class","standard"],"")).replace(/^class\s*/i,"");
+    const itemSubject=String(valueOf(item,["subject","subjectName"],""));
+    const hay=[item.title,item.name,item.year,item.session,item.description,item.content,item.topics,item.chapters,item._path].flat().join(" ").toLowerCase();
+    return (!cls || itemClass===cls) && (!subject || itemSubject.toLowerCase()===subject.toLowerCase()) && (!q || hay.includes(q));
+  });
+  const list=$("resourceList"); list.replaceChildren();
+  if (!filtered.length) { const empty=document.createElement("div");empty.className="empty";empty.style.gridColumn="1/-1";empty.textContent=records.length ? "इस filter के अनुसार कोई record नहीं मिला।" : "अभी कोई सामग्री publish नहीं की गई है। Admin से संपर्क करें।";list.appendChild(empty);return; }
+  filtered.forEach(item=>{
+    const card=document.createElement("article");card.className="resource";
+    const title=document.createElement("h3");title.textContent=valueOf(item,["title","name"],"Exam Resource");card.appendChild(title);
+    const meta=document.createElement("div");meta.className="meta";
+    const metaParts=[
+      ["Class",valueOf(item,["className","class","standard"],"")],
+      ["Subject",valueOf(item,["subject","subjectName"],"")],
+      ["Year / Session",valueOf(item,["year","session","academicSession"],"")],
+      ["Exam",valueOf(item,["examType","type"],"")]
+    ].filter(x=>x[1]!=="");
+    meta.textContent=metaParts.map(x=>x.join(": ")).join(" • ") || item._path || "";card.appendChild(meta);
+    const description=valueOf(item,["description","content","syllabus","topics","chapters"],"");
+    if (description) { const p=document.createElement("p");p.className="desc";p.textContent=Array.isArray(description)?description.map((v,i)=>typeof v==="object"?`${i+1}. ${v.title||v.name||JSON.stringify(v)}`:`${i+1}. ${v}`).join("\n"):typeof description==="object"?Object.values(description).map(v=>typeof v==="object"?(v.title||v.name||JSON.stringify(v)):v).join("\n"):String(description);card.appendChild(p); }
+    const url=safeLink(valueOf(item,["fileUrl","pdfUrl","downloadUrl","url"],""));
+    if(url) { const a=document.createElement("a");a.className="download";a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="⬇ Open / Download";card.appendChild(a); }
+    list.appendChild(card);
+  });
+}
+async function loadData() {
+  $("pageError").classList.remove("show");
+  $("resourceList").innerHTML='<div class="empty">⏳ Data लोड हो रहा है...</div>';
+  try { const snap=await get(ref(db,DATA_PATH));records=normalizeRows(snap.val());render(); }
+  catch(error) { console.error(error);$("pageError").textContent="Firebase से data नहीं मिल पाया। Database Rules और path जाँचें। "+(error.message||"");$("pageError").classList.add("show");$("resourceList").innerHTML='<div class="empty">Data load नहीं हुआ।</div>'; }
+}
+["classFilter","subjectFilter"].forEach(id=>$(id).addEventListener("change",render));$("searchFilter").addEventListener("input",render);$("reloadBtn").addEventListener("click",loadData);
+onAuthStateChanged(auth,async user=>{
+  if(!user) { location.replace("./login.html");return; }
+  currentUser=user;
+  try { const schoolSnap=await get(ref(db,`schools/${user.uid}`));if(!schoolSnap.exists()) throw new Error("School profile नहीं मिला।");const school=schoolSnap.val();if(school.status && school.status!=="active") throw new Error("School account active नहीं है।");$("loginStatus").textContent="Logged in: "+(school.schoolName||school.name||user.email||"School");await loadData(); }
+  catch(error) { $("pageError").textContent=error.message||"Login verification failed";$("pageError").classList.add("show");$("loginStatus").textContent="Verification failed"; }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,852 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#08265d">
+<meta name="description" content="Bihar Academic Battle Student Result Portal">
+<title>Student Result | Bihar Academic Battle</title>
+
+<style>
+:root{
+  --navy:#08265d;
+  --blue:#164a91;
+  --gold:#d9a52b;
+  --gold-light:#ffdf78;
+  --ink:#102e61;
+  --paper:#fffdf5;
+  --muted:#64748b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,"Noto Sans Devanagari",sans-serif;
+  background:#edf2fa;
+  color:#17233c;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+header{
+  background:linear-gradient(120deg,#061c49,#12438d,#061c49);
+  color:#fff;
+  text-align:center;
+  padding:22px 14px;
+  border-bottom:4px solid var(--gold);
+}
+.header-logo{
+  width:76px;height:76px;
+  object-fit:contain;
+  border-radius:50%;
+  background:#fff;
+  padding:3px;
+  border:3px solid var(--gold);
+}
+header h1{
+  margin:9px 0 5px;
+  font-family:Georgia,serif;
+  font-size:clamp(22px,4vw,34px);
+  letter-spacing:1px;
+}
+header p{margin:5px 0;color:#fce8ae}
+.container{max-width:1100px;margin:25px auto;padding:0 14px}
+.card{
+  background:#fff;
+  border-radius:15px;
+  padding:23px;
+  margin-bottom:20px;
+  box-shadow:0 7px 26px #102b6714;
+  border:1px solid #e0e7f0;
+}
+h2{margin-top:0;color:var(--navy)}
+.muted{font-size:13px;color:var(--muted);line-height:1.7}
+label{display:block;font-weight:bold;margin:13px 0 7px}
+input{
+  width:100%;padding:13px;
+  border:1px solid #cbd5e1;border-radius:9px;
+  background:#fff;font-size:16px;
+}
+input:focus{
+  outline:2px solid #93b4f3;
+  border-color:#2563eb;
+}
+button{
+  padding:12px 17px;border:0;border-radius:8px;
+  background:#123d85;color:white;font-weight:bold;
+}
+button:hover{filter:brightness(1.08)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.gold-btn{background:#f5bd35;color:#102650}
+.secondary{background:#475569}
+.search-row,.actions{
+  display:flex;gap:10px;flex-wrap:wrap;
+}
+.search-row input{flex:1;min-width:200px}
+#message{margin-top:13px;line-height:1.7;overflow-wrap:anywhere}
+.error{color:#b91c1c}
+.success{color:#15803d}
+#resultPanel{display:none}
+.result-heading{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;margin-bottom:17px;
+}
+.result-heading h2{margin:0}
+.badge{
+  display:inline-block;border-radius:30px;padding:7px 13px;
+  font-size:12px;font-weight:bold;text-transform:uppercase;
+  background:#e2e8f0;color:#334155;
+}
+.badge.submitted,.badge.completed,.badge.evaluated{
+  background:#dcfce7;color:#166534;
+}
+.badge.pending,.badge.inprogress,.badge.in_progress{
+  background:#fef3c7;color:#92400e;
+}
+.badge.rejected{background:#fee2e2;color:#991b1b}
+
+/* Result summary */
+.summary-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+.info{
+  background:#f8fafc;border:1px solid #e1e8f2;
+  border-radius:10px;padding:14px;min-width:0;
+}
+.info span{
+  display:block;font-size:12px;color:#64748b;margin-bottom:7px;
+}
+.info strong{font-size:15px;overflow-wrap:anywhere;color:#17386f}
+
+/* Score card */
+.score-box{
+  position:relative;overflow:hidden;
+  background:linear-gradient(125deg,#08265d,#164a91,#08265d);
+  color:white;padding:24px;border-radius:14px;
+  margin:20px 0;border:2px solid var(--gold);
+  text-align:center;
+}
+.score-box:after{
+  content:"BIHAR";
+  position:absolute;right:-10px;bottom:-32px;
+  font-family:Georgia,serif;font-size:100px;font-weight:bold;
+  color:#ffffff0b;pointer-events:none;
+}
+.score-label{color:#ffe6a0;font-size:13px;letter-spacing:2px}
+.score{font-family:Georgia,serif;font-size:clamp(35px,7vw,54px);font-weight:bold;margin:9px 0}
+.percent{font-size:23px;font-weight:bold;color:#ffdc72}
+#resultNote{font-size:13px;line-height:1.7;position:relative;z-index:1}
+.score-metrics{
+  display:flex;justify-content:center;gap:24px;flex-wrap:wrap;
+  margin-top:15px;font-size:13px;color:#fff;
+}
+
+/* Answer table */
+.table-wrap{overflow-x:auto;border:1px solid #e2e8f0;border-radius:9px}
+table{border-collapse:collapse;width:100%;min-width:470px}
+th,td{
+  padding:12px;text-align:left;
+  border-bottom:1px solid #e2e8f0;font-size:14px;
+  overflow-wrap:anywhere;
+}
+th{background:#eef4ff;color:#173b79}
+tbody tr:last-child td{border-bottom:0}
+.answer-status{font-weight:bold;color:#173b79}
+.actions{margin-top:18px}
+footer{text-align:center;padding:23px;color:#64748b;font-size:13px}
+
+/* Certificate-style printable result */
+.print-certificate{display:none}
+@media(max-width:700px){
+  .container{padding:0 9px}
+  .card{padding:16px}
+  .summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  header h1{font-size:22px}
+}
+@media(max-width:420px){
+  .summary-grid{grid-template-columns:1fr}
+  .search-row button{width:100%}
+}
+
+/* Print only the designed result sheet */
+@media print{
+  @page{size:A4 landscape;margin:0}
+  body{background:#fff!important}
+  header,.search-card,footer,.no-print{display:none!important}
+  .container{max-width:none;margin:0;padding:0}
+  #resultPanel{
+    display:block!important;
+    padding:0!important;margin:0!important;
+    border:0!important;box-shadow:none!important;
+    border-radius:0!important;
+  }
+  .screen-result{display:none!important}
+  .print-certificate{
+    display:block!important;
+    width:297mm;height:210mm;
+    padding:9mm;
+    position:relative;
+    overflow:hidden;
+    color:#09285d;
+    background:
+      radial-gradient(ellipse at 50% 48%,#fffdf5 0%,#fffaf0 65%,#f7e7ba 100%);
+    border:5px double #d4a32c;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  .print-certificate:before{
+    content:"";
+    position:absolute;inset:4mm;
+    border:1.5px solid #d4a32c;
+    pointer-events:none;
+  }
+  .print-certificate:after{
+    content:"BIHAR";
+    position:absolute;left:50%;top:46%;
+    transform:translate(-50%,-50%);
+    font-family:Georgia,serif;font-size:100px;
+    font-weight:bold;letter-spacing:8px;
+    color:#123d8508;pointer-events:none;
+  }
+  .print-inner{position:relative;z-index:1;height:100%}
+  .print-brand{
+    display:flex;align-items:center;justify-content:center;
+    gap:12px;text-align:left;
+  }
+  .print-logo{
+    width:23mm;height:23mm;object-fit:contain;
+  }
+  .print-brand h1{
+    font-family:Georgia,serif;font-size:25px;
+    margin:0;color:#09285d;letter-spacing:1px;
+  }
+  .print-brand p{margin:4px 0;color:#a67813;font-size:10px}
+  .print-kicker{
+    text-align:center;font-size:10px;letter-spacing:3px;
+    margin-top:3mm;color:#a67813;font-weight:bold;
+  }
+  .print-title{
+    text-align:center;font-family:Georgia,serif;
+    font-size:35px;letter-spacing:4px;margin:2mm 0 0;
+  }
+  .print-subtitle{
+    text-align:center;color:#b78b20;font-size:13px;
+    font-weight:bold;letter-spacing:4px;
+  }
+  .print-student{
+    text-align:center;font-family:Georgia,serif;
+    font-size:28px;font-weight:bold;margin:3mm 0 1mm;
+    overflow-wrap:anywhere;
+  }
+  .print-intro{text-align:center;font-size:11px;font-style:italic;margin:1mm}
+  .print-details{
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:0 12mm;margin:5mm 9mm 0;
+    padding:3mm 5mm;border:1.5px solid #d4a32c;
+    background:#fffdf0e8;
+  }
+  .print-detail{
+    display:grid;grid-template-columns:37% 63%;
+    gap:3mm;padding:2mm 0;
+    border-bottom:1px solid #eadbb5;font-size:10px;
+    overflow-wrap:anywhere;
+  }
+  .print-score{
+    text-align:center;margin:4mm auto 0;
+    font-family:Georgia,serif;font-weight:bold;font-size:16px;
+  }
+  .print-score small{font-family:Arial,sans-serif;font-size:10px}
+  .print-footer{
+    display:grid;grid-template-columns:1fr 1fr 1fr;
+    align-items:end;gap:10mm;margin:6mm 8mm 0;text-align:center;
+    font-size:9px;
+  }
+  .print-sign{border-top:1px solid #173b79;padding-top:2mm}
+  .print-signature{
+    font-family:"Brush Script MT","Segoe Script",cursive;
+    font-size:19px;font-style:italic;font-weight:bold;
+  }
+  .print-seal{
+    width:18mm;height:18mm;border:3px double #c99a25;
+    border-radius:50%;margin:auto;display:flex;
+    align-items:center;justify-content:center;
+    font-size:10px;font-weight:bold;color:#a67813;
+  }
+  .print-motto{
+    text-align:center;margin-top:3mm;
+    font-size:9px;letter-spacing:2px;font-weight:bold;color:#a67813;
+  }
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <img loading="lazy" class="header-logo"
+       src="/image/Bihar Academic Battle Logo Collection (1).png"
+       alt="Bihar Academic Battle Logo"
+       onerror="this.style.display='none'">
+  <h1>BIHAR ACADEMIC BATTLE</h1>
+  <p>Bihar's Academic Battle Platform</p>
+  <p>विद्यार्थियों का परीक्षा परिणाम पोर्टल</p>
+</header>
+
+<main class="container">
+
+  <section class="card search-card">
+    <h2>अपना Result देखें</h2>
+    <p class="muted">
+      अपने Student Account में लॉगिन करें और उसी अकाउंट से जुड़े
+      exam record को Student ID द्वारा खोजें।
+    </p>
+
+    <form id="resultForm">
+      <label for="studentId">Student ID</label>
+      <div class="search-row">
+        <input id="studentId" type="text"
+               placeholder="अपना Student ID दर्ज करें"
+               maxlength="100" autocomplete="off" required>
+        <button id="searchBtn" type="submit" disabled>Search Result</button>
+      </div>
+    </form>
+    <p id="message" class="muted" role="status" aria-live="polite">
+      Firebase से login स्थिति जाँची जा रही है…
+    </p>
+  </section>
+
+  <section id="resultPanel" class="card">
+
+    <!-- Normal on-screen result -->
+    <div class="screen-result">
+      <div class="result-heading">
+        <div>
+          <h2>Examination Result</h2>
+          <p class="muted" style="margin:6px 0 0">
+            BIHAR ACADEMIC BATTLE · OFFICIAL RESULT RECORD
+          </p>
+        </div>
+        <span id="statusBadge" class="badge">—</span>
+      </div>
+
+      <div class="summary-grid">
+        <div class="info"><span>Student Name</span><strong id="studentName">—</strong></div>
+        <div class="info"><span>Student ID</span><strong id="displayStudentId">—</strong></div>
+        <div class="info"><span>Class</span><strong id="className">—</strong></div>
+        <div class="info"><span>School Name</span><strong id="schoolName">—</strong></div>
+        <div class="info"><span>Subject / Battle</span><strong id="subjectName">—</strong></div>
+        <div class="info"><span>Examination</span><strong id="examTitle">—</strong></div>
+        <div class="info"><span>Attempt ID</span><strong id="attemptId">—</strong></div>
+        <div class="info"><span>Submitted At</span><strong id="submittedAt">—</strong></div>
+        <div class="info"><span>Academic Session</span><strong id="academicSession">—</strong></div>
+      </div>
+
+      <div class="score-box">
+        <div class="score-label">EXAMINATION SCORE</div>
+        <div id="score" class="score">—</div>
+        <div id="percentage" class="percent">—</div>
+        <div class="score-metrics">
+          <span>Correct: <strong id="correctCount">—</strong></span>
+          <span>Questions: <strong id="totalCount">—</strong></span>
+        </div>
+        <p id="resultNote">—</p>
+      </div>
+
+      <h3>Answer Summary</h3>
+      <p id="answerSummary" class="muted">
+        उपलब्ध saved answers यहाँ दिखाई देंगे।
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Question</th><th>Saved Answer</th></tr>
+          </thead>
+          <tbody id="answersBody">
+            <tr><td colspan="2">कोई answer उपलब्ध नहीं है।</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="actions no-print">
+        <button type="button" id="printBtn" class="gold-btn">
+          Print Result / Save as PDF
+        </button>
+        <button type="button" id="newSearchBtn" class="secondary">
+          Search Another ID
+        </button>
+      </div>
+      <p class="muted no-print">
+        प्रिंट करने पर Bihar theme वाला अलग certificate-style result sheet खुलेगा।
+      </p>
+    </div>
+
+    <!-- Certificate-style print layout -->
+    <article class="print-certificate">
+      <div class="print-inner">
+        <div class="print-brand">
+          <img loading="lazy" class="print-logo"
+               src="/image/Bihar Academic Battle Logo Collection (1).png"
+               alt="Bihar Academic Battle Logo"
+               onerror="this.style.display='none'">
+          <div>
+            <h1>BIHAR ACADEMIC BATTLE</h1>
+            <p>BIHAR'S ACADEMIC BATTLE PLATFORM</p>
+            <p>LEARN · COMPETE · GROW</p>
+          </div>
+        </div>
+
+        <div class="print-kicker">OFFICIAL ACADEMIC RECORD</div>
+        <h2 class="print-title">EXAMINATION RESULT</h2>
+        <div class="print-subtitle">BIHAR ACADEMIC BATTLE</div>
+        <p class="print-intro">This result record belongs to</p>
+        <div id="pName" class="print-student">Student Name</div>
+        <p class="print-intro">
+          Result details as recorded in the authenticated examination record.
+        </p>
+
+        <div class="print-details">
+          <div class="print-detail"><strong>Student ID</strong><span id="pId">—</span></div>
+          <div class="print-detail"><strong>Result Status</strong><span id="pStatus">—</span></div>
+          <div class="print-detail"><strong>Class</strong><span id="pClass">—</span></div>
+          <div class="print-detail"><strong>School</strong><span id="pSchool">—</span></div>
+          <div class="print-detail"><strong>Subject / Battle</strong><span id="pSubject">—</span></div>
+          <div class="print-detail"><strong>Examination</strong><span id="pExam">—</span></div>
+          <div class="print-detail"><strong>Attempt ID</strong><span id="pAttempt">—</span></div>
+          <div class="print-detail"><strong>Submitted At</strong><span id="pDate">—</span></div>
+          <div class="print-detail"><strong>Academic Session</strong><span id="pSession">—</span></div>
+          <div class="print-detail"><strong>Correct Answers</strong><span id="pCorrect">—</span></div>
+        </div>
+
+        <div class="print-score">
+          SCORE: <span id="pScore">—</span>
+          &nbsp; | &nbsp;
+          <span id="pPercent">—</span>
+          <br><small>Examination marks as stored in the result record</small>
+        </div>
+
+        <div class="print-footer">
+          <div class="print-sign">
+            <strong>Result Record</strong><br>
+            Digital Examination Record
+          </div>
+          <div class="print-seal">B.A.B.</div>
+          <div class="print-sign">
+            <div class="print-signature">𝐤𝑎𝒖𝒔𝒉𝐚𝒍𝐤𝑢𝒎𝑎𝑟</div>
+            <strong>Kaushal Kumar</strong><br>
+            Founder / Authorized Signatory
+          </div>
+        </div>
+
+        <div class="print-motto">
+          ★ BIHAR ACADEMIC BATTLE ★ STUDY · COMPETE · SUCCEED ★
+        </div>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer>© <span id="year"></span> Bihar Academic Battle · Student Result Portal</footer>
+
+<script type="module">
+import { auth, db } from "../firebase.js";
+
+import {
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
+
+import {
+  ref, get
+} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-database.js";
+
+const $ = id => document.getElementById(id);
+
+let currentUser = null;
+let authReady = false;
+let searchInProgress = false;
+let authGeneration = 0;
+
+$("year").textContent = new Date().getFullYear();
+
+function setMessage(text, error = false) {
+  $("message").textContent = text;
+  $("message").className = "muted " + (error ? "error" : "success");
+}
+
+function textValue(value, fallback = "—") {
+  if (value === null || value === undefined || value === "") return fallback;
+  if (typeof value === "object") return JSON.stringify(value);
+  return String(value);
+}
+
+function setText(id, value, fallback = "—") {
+  $(id).textContent = textValue(value, fallback);
+}
+
+function normalizeStatus(value) {
+  return String(value || "unknown").trim().toLowerCase();
+}
+
+function displayDate(value) {
+  if (value === null || value === undefined || value === "") return "—";
+
+  let date;
+  if (typeof value === "number" ||
+      (typeof value === "string" && /^\d+$/.test(value.trim()))) {
+    let number = Number(value);
+    if (String(Math.trunc(number)).length === 10) number *= 1000;
+    date = new Date(number);
+  } else {
+    date = new Date(value);
+  }
+
+  return Number.isNaN(date.getTime())
+    ? String(value)
+    : date.toLocaleString("en-IN", {
+        day: "2-digit", month: "short", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
+      });
+}
+
+function isSubmitted(record) {
+  const status = normalizeStatus(record.status);
+  return Boolean(record.submittedAt) ||
+    ["submitted", "completed", "evaluated"].includes(status);
+}
+
+function getScore(record) {
+  const candidates = [record.score, record.marks, record.obtainedMarks];
+  for (const value of candidates) {
+    if (value !== null && value !== undefined && value !== "" &&
+        Number.isFinite(Number(value))) {
+      return Number(value);
+    }
+  }
+  return null;
+}
+
+function getTotal(record) {
+  const candidates = [
+    record.totalMarks, record.maxMarks,
+    record.totalQuestions, record.total
+  ];
+
+  for (const value of candidates) {
+    if (value !== null && value !== undefined && value !== "" &&
+        Number.isFinite(Number(value)) && Number(value) > 0) {
+      return Number(value);
+    }
+  }
+  return null;
+}
+
+function getPercentage(record, score, total) {
+  if (record.percentage !== undefined &&
+      record.percentage !== null && record.percentage !== "" &&
+      Number.isFinite(Number(record.percentage))) {
+    return Number(record.percentage);
+  }
+  if (score !== null && total !== null) return score / total * 100;
+  return null;
+}
+
+function getAnswerEntries(answers) {
+  if (!answers || typeof answers !== "object") return [];
+  return Object.entries(answers).sort((a, b) => {
+    const na = Number(a[0]);
+    const nb = Number(b[0]);
+    if (Number.isFinite(na) && Number.isFinite(nb)) return na - nb;
+    return a[0].localeCompare(b[0]);
+  });
+}
+
+function answerText(value) {
+  if (value === null || value === undefined || value === "") return "—";
+  if (typeof value === "object") return JSON.stringify(value);
+  return String(value);
+}
+
+function renderAnswers(record) {
+  const body = $("answersBody");
+  body.replaceChildren();
+
+  const entries = getAnswerEntries(record.answers);
+
+  if (!entries.length) {
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+    cell.colSpan = 2;
+    cell.textContent = "इस record में saved answers उपलब्ध नहीं हैं।";
+    row.appendChild(cell);
+    body.appendChild(row);
+    $("answerSummary").textContent =
+      "इस exam record में answer summary उपलब्ध नहीं है।";
+    return;
+  }
+
+  for (const [key, value] of entries) {
+    const row = document.createElement("tr");
+    const question = document.createElement("td");
+    const answer = document.createElement("td");
+
+    const index = Number(key);
+    question.textContent = Number.isFinite(index)
+      ? "Question " + (index + 1)
+      : "Question " + key;
+
+    answer.textContent = answerText(value);
+    row.append(question, answer);
+    body.appendChild(row);
+  }
+
+  $("answerSummary").textContent =
+    entries.length + " saved answer entries मिले।";
+}
+
+function renderRecord(record, enteredId) {
+  const studentName = record.studentName || record.name || record.fullName;
+  const studentClass = record.className || record.class || record.studentClass;
+  const school = record.schoolName || record.school;
+  const subject = record.subject || record.subjectName || record.battleName;
+  const exam = record.examTitle || record.battleName || subject || "Academic Battle";
+  const status = normalizeStatus(record.status);
+  const score = getScore(record);
+  const total = getTotal(record);
+  const percentage = getPercentage(record, score, total);
+  const submitted = isSubmitted(record);
+  const date = displayDate(record.submittedAt || record.updatedAt || record.startedAt);
+  const attempt = record.attemptId || record._recordKey || "—";
+  const correct = record.correctAnswers ?? record.correctCount;
+
+  setText("studentName", studentName, "Student");
+  setText("displayStudentId", record.studentId || enteredId);
+  setText("className", studentClass);
+  setText("schoolName", school);
+  setText("subjectName", subject);
+  setText("examTitle", exam);
+  setText("attemptId", attempt);
+  setText("submittedAt", date);
+  setText("academicSession", record.academicSession || record.session);
+
+  const badge = $("statusBadge");
+  badge.textContent = status.replace(/[_-]/g, " ");
+  badge.className = "badge " + status.replace(/[^a-z0-9_-]/g, "");
+
+  setText("totalCount", total ?? "—");
+  setText("correctCount", correct ?? "—");
+
+  if (!submitted) {
+    $("score").textContent = score === null
+      ? "Not available"
+      : score + (total !== null ? " / " + total : "");
+    $("percentage").textContent = "Result pending";
+    $("resultNote").textContent =
+      "यह attempt अभी submitted/completed result के रूप में उपलब्ध नहीं है।";
+  } else if (score === null) {
+    $("score").textContent = "Not available";
+    $("percentage").textContent = "Score pending";
+    $("resultNote").textContent =
+      "Exam record मिला, लेकिन उसमें score सेव नहीं है। School/Admin से संपर्क करें।";
+  } else {
+    $("score").textContent = score + (total !== null ? " / " + total : "");
+    $("percentage").textContent = percentage === null
+      ? "Percentage unavailable"
+      : percentage.toFixed(1) + "%";
+    $("resultNote").textContent = total === null
+      ? "Score database record से लिया गया है। Maximum marks उपलब्ध नहीं हैं।"
+      : "यह marks और percentage उपलब्ध saved exam record के आधार पर दिखाए गए हैं।";
+  }
+
+  // Populate the printable certificate-style result.
+  setText("pName", studentName, "Student");
+  setText("pId", record.studentId || enteredId);
+  setText("pStatus", status.replace(/[_-]/g, " "));
+  setText("pClass", studentClass);
+  setText("pSchool", school);
+  setText("pSubject", subject);
+  setText("pExam", exam);
+  setText("pAttempt", attempt);
+  setText("pDate", date);
+  setText("pSession", record.academicSession || record.session);
+  setText("pCorrect", correct ?? "—");
+  setText("pScore", score === null
+    ? "Not available"
+    : score + (total !== null ? " / " + total : ""));
+  setText("pPercent", percentage === null
+    ? "Percentage unavailable"
+    : percentage.toFixed(1) + "%");
+
+  renderAnswers(record);
+  $("resultPanel").style.display = "block";
+}
+
+function findMatchesForOwnAccount(data, studentId) {
+  const matches = [];
+  if (!data || typeof data !== "object") return matches;
+
+  // Handles both {attemptKey: record} and a single record object.
+  const looksLikeRecord =
+    "studentId" in data ||
+    "studentName" in data ||
+    "examTitle" in data ||
+    "status" in data;
+
+  const entries = looksLikeRecord
+    ? [[data.attemptId || "legacy", data]]
+    : Object.entries(data);
+
+  for (const [key, value] of entries) {
+    if (!value || typeof value !== "object") continue;
+
+    if (String(value.studentId || "").trim().toLowerCase() !==
+        studentId.trim().toLowerCase()) {
+      continue;
+    }
+
+    // Only return completed/submitted exam records.
+    if (!isSubmitted(value)) continue;
+
+    matches.push({
+      ...value,
+      _recordKey: key,
+      attemptId: value.attemptId || key
+    });
+  }
+
+  matches.sort((a, b) => {
+    const time = value => {
+      const raw = value.submittedAt || value.updatedAt || value.startedAt || 0;
+      const number = Number(raw);
+      if (Number.isFinite(number) && number > 0) return number;
+      const parsed = Date.parse(raw);
+      return Number.isFinite(parsed) ? parsed : 0;
+    };
+    return time(b) - time(a);
+  });
+
+  return matches;
+}
+
+onAuthStateChanged(auth, user => {
+  authGeneration++;
+  currentUser = user || null;
+  authReady = true;
+  $("searchBtn").disabled = !currentUser || searchInProgress;
+
+  if (currentUser) {
+    setMessage("Login सफल। अपनी Student ID दर्ज करें।");
+  } else {
+    setMessage("Result देखने के लिए पहले Student Account से login करें।", true);
+  }
+});
+
+$("resultForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (searchInProgress) return;
+
+  if (!authReady) {
+    setMessage("Login स्थिति जाँची जा रही है। कृपया थोड़ी देर बाद प्रयास करें।", true);
+    return;
+  }
+
+  if (!currentUser) {
+    setMessage("पहले Student Account से login करें।", true);
+    return;
+  }
+
+  const enteredId = $("studentId").value.trim();
+  if (!enteredId) {
+    setMessage("कृपया Student ID दर्ज करें।", true);
+    return;
+  }
+
+  const uidAtStart = currentUser.uid;
+  const generationAtStart = authGeneration;
+
+  searchInProgress = true;
+  $("searchBtn").disabled = true;
+  $("resultPanel").style.display = "none";
+  setMessage("आपके exam records खोजे जा रहे हैं…");
+
+  try {
+    /*
+      Security:
+      This page reads only the authenticated user's UID branch.
+      It does NOT read the complete computerExamAttempts database.
+      Your Firebase Rules must allow this user to read their own branch.
+    */
+    const snapshot = await get(
+      ref(db, "computerExamAttempts/" + uidAtStart)
+    );
+
+    // Do not display a result if the login account changed during the request.
+    if (!currentUser ||
+        currentUser.uid !== uidAtStart ||
+        authGeneration !== generationAtStart) {
+      setMessage("Login account बदल गया है। दोबारा login करके खोजें।", true);
+      return;
+    }
+
+    if (!snapshot.exists()) {
+      setMessage(
+        "आपके account में exam attempts नहीं मिले। Student ID और school/admin से अपना record जाँचें।",
+        true
+      );
+      return;
+    }
+
+    const matches = findMatchesForOwnAccount(snapshot.val(), enteredId);
+
+    if (!matches.length) {
+      setMessage(
+        "इस Student ID का submitted result आपके login account में नहीं मिला। ID और exam status जाँचें।",
+        true
+      );
+      return;
+    }
+
+    renderRecord(matches[0], enteredId);
+    setMessage(
+      matches.length > 1
+        ? "Result मिल गया। नवीनतम submitted exam record दिखाया गया है।"
+        : "Result मिल गया।"
+    );
+  } catch (error) {
+    console.error("Student result lookup failed:", error);
+
+    if (error.code === "PERMISSION_DENIED" ||
+        error.code === "database/permission-denied") {
+      setMessage(
+        "Firebase Permission Denied: computerExamAttempts/" +
+        (currentUser?.uid || "UID") +
+        " पर owner-read अनुमति और सही login UID जाँचें।",
+        true
+      );
+    } else {
+      setMessage(
+        error.message || "Result लोड नहीं हो सका। Firebase configuration जाँचें।",
+        true
+      );
+    }
+  } finally {
+    searchInProgress = false;
+    $("searchBtn").disabled = !currentUser;
+  }
+});
+
+$("printBtn").addEventListener("click", () => {
+  if ($("resultPanel").style.display === "block") {
+    window.print();
+  }
+});
+
+$("newSearchBtn").addEventListener("click", () => {
+  $("resultPanel").style.display = "none";
+  $("studentId").value = "";
+  setMessage("दूसरी Student ID दर्ज करें।");
+  $("studentId").focus();
+});
+</script>
+
+</body>
+</html>

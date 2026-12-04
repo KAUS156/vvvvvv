@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="Information and services for aad at Bihar Academic Battle.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f172a">
+<title>Exam Admin | Bihar Academic Battle</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-soft: #eff6ff;
+  --green: #10b981;
+  --red: #ef4444;
+  --amber: #f59e0b;
+  --purple: #8b5cf6;
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #2563eb 100%);
+  color: white;
+  padding: 18px 28px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.25);
+}
+
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.brand-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #fbbf24, #f59e0b);
+  color: #1e293b;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 20px;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+}
+
+.brand small {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.85;
+  letter-spacing: 0.4px;
+  margin-top: 2px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#adminEmail {
+  font-size: 13px;
+  background: rgba(255,255,255,0.12);
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.18);
+}
+
+button {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-primary {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+.btn-primary:hover { filter: brightness(1.05); transform: translateY(-1px); }
+
+.btn-secondary {
+  background: rgba(255,255,255,0.15);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.25);
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.25); }
+
+.btn-dark { background: #1e293b; color: white; }
+.btn-light { background: #eef2ff; color: #1e40af; }
+.btn-approve { background: #d1fae5; color: #047857; }
+.btn-reject { background: #fee2e2; color: #b91c1c; }
+.btn-small { padding: 7px 11px; font-size: 12px; border-radius: 8px; }
+
+main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px 28px 60px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.card h2 {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  margin-bottom: 6px;
+}
+
+.muted, .small {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* Stats */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.stat span {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--text);
+}
+
+.stat .icon-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+}
+
+.stat:nth-child(1) .icon-badge { background: #eff6ff; color: #2563eb; }
+.stat:nth-child(2) .icon-badge { background: #fef3c7; color: #d97706; }
+.stat:nth-child(3) .icon-badge { background: #d1fae5; color: #059669; }
+.stat:nth-child(4) .icon-badge { background: #fee2e2; color: #dc2626; }
+
+/* Money highlight card */
+.money-card {
+  background: linear-gradient(135deg, #0f172a, #1e3a8a);
+  color: white;
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+}
+
+.money-card .label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  opacity: 0.85;
+  margin-bottom: 6px;
+}
+
+.money-card .amount {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.money-card .sub {
+  font-size: 13px;
+  opacity: 0.8;
+  margin-top: 4px;
+}
+
+/* Charts */
+.chart-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.chart-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+  gap: 12px;
+}
+
+.chart-head h3 {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.chart-head p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.chart-pill {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  padding: 5px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.chart-canvas-wrap {
+  position: relative;
+  height: 260px;
+}
+
+/* Toolbar & Forms */
+.toolbar {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+input, select {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+  font-size: 14px;
+  color: var(--text);
+  outline: none;
+  transition: all 0.15s;
+}
+
+input:focus, select:focus {
+  background: white;
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #64748b;
+  margin: 12px 0 6px;
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-top: 12px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 780px;
+  background: white;
+}
+
+th {
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 13px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+td {
+  padding: 13px 12px;
+  font-size: 13.5px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+  vertical-align: middle;
+}
+
+tbody tr:hover { background: #f8fafc; }
+tbody tr:last-child td { border-bottom: none; }
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.badge.submitted, .badge.approved { background: #d1fae5; color: #047857; }
+.badge.inProgress, .badge.pending { background: #fef3c7; color: #92400e; }
+.badge.rejected { background: #fee2e2; color: #b91c1c; }
+.badge.unknown { background: #e2e8f0; color: #475569; }
+
+.actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Login */
+#loginPanel {
+  max-width: 420px;
+  margin: 70px auto;
+  text-align: center;
+}
+
+#loginPanel::before {
+  content: "B";
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 18px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fbbf24, #f59e0b);
+  color: #1e293b;
+  font-size: 26px;
+  font-weight: 900;
+  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.3);
+}
+
+#loginPanel h2 { font-size: 22px; margin-bottom: 6px; }
+#loginPanel button[type=submit] { width: 100%; padding: 13px; margin-top: 10px; border-radius: 11px; }
+
+.error { color: #b91c1c !important; }
+.success { color: #15803d !important; }
+
+/* Modal */
+#detailModal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  overflow: auto;
+  padding: 20px;
+}
+
+.modal-box {
+  max-width: 820px;
+  background: white;
+  border-radius: 20px;
+  margin: 30px auto;
+  padding: 26px;
+  box-shadow: 0 25px 60px rgba(15, 23, 42, 0.25);
+}
+
+.detail-row {
+  padding: 12px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.detail-row strong {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.detail-row p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text);
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 30px 20px 40px;
+  font-size: 13px;
+}
+
+@media (max-width: 1100px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 800px) {
+  .chart-grid { grid-template-columns: 1fr; }
+  .toolbar { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  main { padding: 16px 14px 40px; }
+  header { padding: 14px 16px; }
+  .brand { font-size: 16px; }
+  .brand-icon { width: 36px; height: 36px; font-size: 17px; }
+  .stats { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat strong { font-size: 22px; }
+  .money-card .amount { font-size: 26px; }
+  .card { padding: 16px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">B</div>
+      <div>
+        BIHAR ACADEMIC BATTLE
+        <small>Computer Examination — Admin Dashboard</small>
+      </div>
+    </div>
+    <div class="header-actions" id="headerActions" style="display:none">
+      <span id="adminEmail"></span>
+      <button id="refreshBtn" class="btn-secondary">↻ Refresh</button>
+      <button id="logoutBtn" class="btn-secondary">Logout</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- LOGIN -->
+  <section class="card" id="loginPanel">
+    <h2>Admin Login</h2>
+    <p class="muted" style="margin-bottom:20px">अपने अधिकृत Firebase Admin Account से login करें।</p>
+    <form id="loginForm">
+      <label for="email">Admin Email</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button class="btn-primary" id="loginBtn" type="submit">Login to Admin Panel</button>
+    </form>
+    <p id="loginMessage" class="small" role="status" style="margin-top:14px"></p>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" style="display:none">
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <h2 style="margin-bottom:4px">Admin Dashboard</h2>
+          <div id="statusMessage" class="small" role="status">Dashboard loading...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Money Highlight -->
+    <div class="money-card">
+      <div>
+        <div class="label">Total Amount Collected</div>
+        <div class="amount" id="totalAmount">₹0</div>
+        <div class="sub">Approved requests se aaya hua total paisa (auto update)</div>
+      </div>
+      <div style="text-align:right">
+        <div class="label">All Requests Amount</div>
+        <div class="amount" id="allAmount" style="font-size:24px">₹0</div>
+        <div class="sub">Pending + Approved + Rejected</div>
+      </div>
+    </div>
+
+    <!-- Approval Stats -->
+    <div class="stats" id="approvalStats">
+      <div class="stat">
+        <span>Total Requests</span>
+        <strong id="approvalTotal">0</strong>
+        <div class="icon-badge">▤</div>
+      </div>
+      <div class="stat">
+        <span>Pending</span>
+        <strong id="approvalPending">0</strong>
+        <div class="icon-badge">⏳</div>
+      </div>
+      <div class="stat">
+        <span>Approved</span>
+        <strong id="approvalApproved">0</strong>
+        <div class="icon-badge">✓</div>
+      </div>
+      <div class="stat">
+        <span>Rejected</span>
+        <strong id="approvalRejected">0</strong>
+        <div class="icon-badge">✕</div>
+      </div>
+    </div>
+
+    <!-- Charts Row 1 -->
+    <div class="chart-grid">
+      <div class="chart-card">
+        <div class="chart-head">
+          <div>
+            <h3>Approval Status</h3>
+            <p>Pending / Approved / Rejected</p>
+          </div>
+          <span class="chart-pill">LIVE</span>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="approvalChart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-head">
+          <div>
+            <h3>Exam Attempt Status</h3>
+            <p>Submitted / In Progress / Pending</p>
+          </div>
+          <span class="chart-pill">LIVE</span>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="attemptChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Row 2 - Class & Amount -->
+    <div class="chart-grid">
+      <div class="chart-card">
+        <div class="chart-head">
+          <div>
+            <h3>Class-wise Requests</h3>
+            <p>Kis class se kitni requests aayi</p>
+          </div>
+          <span class="chart-pill">CLASS</span>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="classChart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-head">
+          <div>
+            <h3>Class-wise Amount (₹)</h3>
+            <p>Paisa class ke hisaab se (accumulate hota rahega)</p>
+          </div>
+          <span class="chart-pill">₹ MONEY</span>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="amountChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Student Exam Approval -->
+    <div class="card">
+      <h2>Student Exam Approval</h2>
+      <p class="muted">
+        Students ki payment/exam requests <code>computerExamApprovals</code> path se load hongi.
+        Request dekhkar Approve ya Reject karein.
+      </p>
+      <p id="approvalMessage" class="small" role="status" style="margin:10px 0"></p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Student Name</th>
+              <th>Student ID</th>
+              <th>Class</th>
+              <th>Amount</th>
+              <th>UTR</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="approvalBody">
+            <tr><td colspan="7">Loading requests...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Exam Records Stats -->
+    <div class="stats">
+      <div class="stat">
+        <span>Total Attempts</span>
+        <strong id="totalCount">0</strong>
+        <div class="icon-badge">▦</div>
+      </div>
+      <div class="stat">
+        <span>Submitted</span>
+        <strong id="submittedCount">0</strong>
+        <div class="icon-badge">✓</div>
+      </div>
+      <div class="stat">
+        <span>In Progress</span>
+        <strong id="progressCount">0</strong>
+        <div class="icon-badge">↻</div>
+      </div>
+      <div class="stat">
+        <span>Average Score</span>
+        <strong id="averageScore">0%</strong>
+        <div class="icon-badge">★</div>
+      </div>
+    </div>
+
+    <!-- Examination Records -->
+    <div class="card">
+      <h2>Student Examination Records</h2>
+
+      <div class="toolbar">
+        <input id="searchBox" placeholder="Search name, UID, class, exam..." aria-label="Search records">
+        <select id="classFilter" aria-label="Filter by class">
+          <option value="">All Classes</option>
+          <option value="1">Class 1</option><option value="2">Class 2</option>
+          <option value="3">Class 3</option><option value="4">Class 4</option>
+          <option value="5">Class 5</option><option value="6">Class 6</option>
+          <option value="7">Class 7</option><option value="8">Class 8</option>
+          <option value="9">Class 9</option><option value="10">Class 10</option>
+          <option value="11">Class 11</option><option value="12">Class 12</option>
+        </select>
+        <select id="statusFilter" aria-label="Filter by status">
+          <option value="">All Statuses</option>
+          <option value="submitted">Submitted</option>
+          <option value="inProgress">In Progress</option>
+          <option value="pending">Pending</option>
+        </select>
+      </div>
+
+      <p id="resultCount" class="small">0 records</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Student Name</th>
+              <th>Class</th>
+              <th>Exam</th>
+              <th>Score</th>
+              <th>Status</th>
+              <th>Started At</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody">
+            <tr><td colspan="7">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<!-- Detail Modal -->
+<div id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailHeading">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px">
+      <h2 id="detailHeading" style="margin:0;font-size:18px">Student Exam Details</h2>
+      <button id="closeModal" class="btn-dark">Close</button>
+    </div>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<footer>Bihar Academic Battle · Examination Administration</footer>
+
+<script type="module">
+import {auth,db} from "./firebase.js";
+
+import {
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  signOut
+} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
+
+import {
+  ref,get,update
+} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-database.js";
+
+const $ = id => document.getElementById(id);
+
+let adminUser = null;
+let allRecords = [];
+let allApprovals = [];
+let loading = false;
+
+let approvalChartInstance = null;
+let attemptChartInstance = null;
+let classChartInstance = null;
+let amountChartInstance = null;
+
+// Colorful palette
+const COLORS = {
+  vibrant: [
+    "#6366f1", // indigo
+    "#ec4899", // pink
+    "#14b8a6", // teal
+    "#f59e0b", // amber
+    "#8b5cf6", // violet
+    "#06b6d4", // cyan
+    "#f43f5e", // rose
+    "#22c55e", // green
+    "#3b82f6", // blue
+    "#eab308", // yellow
+    "#a855f7", // purple
+    "#10b981"  // emerald
+  ],
+  approval: ["#fbbf24", "#34d399", "#f87171"], // Pending, Approved, Rejected
+  attempts: ["#34d399", "#fbbf24", "#94a3b8", "#cbd5e1"]
+};
+
+function setMessage(id,text,error=false){
+  $(id).textContent = text;
+  $(id).className = "small " + (error ? "error" : "success");
+}
+
+function formatDate(value){
+  if(value === "" || value == null) return "—";
+  let n = Number(value);
+  let date;
+  if(Number.isFinite(n) && String(value).trim() !== ""){
+    if(String(Math.trunc(n)).length === 10) n *= 1000;
+    date = new Date(n);
+  } else {
+    date = new Date(value);
+  }
+  return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleString("en-IN");
+}
+
+function normalStatus(value){
+  const s = String(value || "unknown").toLowerCase();
+  if(s === "in_progress" || s === "inprogress" || s === "in progress") return "inProgress";
+  return s;
+}
+
+function parseAmount(val){
+  if(val === null || val === undefined || val === "—" || val === "") return 0;
+  const num = Number(String(val).replace(/[₹,\s]/g,""));
+  return Number.isFinite(num) ? num : 0;
+}
+
+function setDashboard(visible){
+  $("loginPanel").style.display = visible ? "none" : "block";
+  $("dashboard").style.display = visible ? "block" : "none";
+  $("headerActions").style.display = visible ? "flex" : "none";
+}
+
+async function verifyAdmin(user){
+  const snapshot = await get(ref(db,"admins/" + user.uid));
+  return snapshot.exists() && snapshot.val() === true;
+}
+
+onAuthStateChanged(auth,async user=>{
+  adminUser = user || null;
+
+  if(!user){
+    setDashboard(false);
+    $("loginBtn").disabled = false;
+    $("loginMessage").textContent = "Admin email aur password se login karein.";
+    return;
+  }
+
+  $("loginBtn").disabled = true;
+  $("loginMessage").textContent = "Admin verification...";
+
+  try{
+    const allowed = await verifyAdmin(user);
+
+    if(!allowed){
+      setDashboard(false);
+      $("loginMessage").textContent =
+        "Access denied. admins/" + user.uid + " ka value boolean true hona chahiye.";
+      await signOut(auth);
+      return;
+    }
+
+    setDashboard(true);
+    $("adminEmail").textContent = "Logged in: " + (user.email || "");
+    await loadAll();
+
+  }catch(error){
+    setDashboard(false);
+    $("loginMessage").textContent = "Firebase verification error: " + error.message;
+    console.error("Admin authentication/verification error:",error);
+  }finally{
+    $("loginBtn").disabled = false;
+  }
+});
+
+$("loginForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  $("loginBtn").disabled = true;
+  $("loginMessage").textContent = "Logging in...";
+
+  try{
+    await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
+  }catch(error){
+    $("loginMessage").textContent = "Login error: " + error.message;
+    console.error("Login error:",error);
+  }finally{
+    $("loginBtn").disabled = false;
+  }
+});
+
+$("logoutBtn").addEventListener("click",async()=>{
+  try{
+    await signOut(auth);
+    adminUser = null;
+    allRecords = [];
+    allApprovals = [];
+    $("resultsBody").replaceChildren();
+    $("approvalBody").replaceChildren();
+    setMessage("statusMessage","Aap logout ho gaye hain.");
+  }catch(error){
+    setMessage("statusMessage","Logout error: " + error.message,true);
+  }
+});
+
+$("refreshBtn").addEventListener("click",loadAll);
+$("searchBox").addEventListener("input",renderTable);
+$("classFilter").addEventListener("change",renderTable);
+$("statusFilter").addEventListener("change",renderTable);
+
+async function loadAll(){
+  if(!adminUser || loading) return;
+
+  loading = true;
+  $("refreshBtn").disabled = true;
+
+  try{
+    const allowed = await verifyAdmin(adminUser);
+    if(!allowed) throw new Error("Admin permission nahi hai. admins/" + adminUser.uid + " ki jaanch karein.");
+
+    setMessage("statusMessage","Approval requests load ho rahi hain...");
+    try{
+      await loadApprovals();
+    }catch(error){
+      console.error("computerExamApprovals read failed:",error);
+      throw new Error("computerExamApprovals read failed: " + error.message);
+    }
+
+    setMessage("statusMessage","Exam results load ho rahe hain...");
+    try{
+      await loadResults();
+    }catch(error){
+      console.error("computerExamAttempts read failed:",error);
+      throw new Error("computerExamAttempts read failed: " + error.message);
+    }
+
+    setMessage("statusMessage","Dashboard refresh complete.");
+  }catch(error){
+    console.error("Dashboard load error:",error);
+    setMessage("statusMessage","Firebase error: " + error.message,true);
+  }finally{
+    loading = false;
+    $("refreshBtn").disabled = false;
+  }
+}
+
+/* STUDENT APPROVAL REQUESTS */
+async function loadApprovals(){
+  const snapshot = await get(ref(db,"computerExamApprovals"));
+  const raw = snapshot.exists() ? snapshot.val() : {};
+
+  allApprovals = Object.entries(raw || {}).map(([key,value])=>({
+    ...(value || {}),
+    approvalKey:key,
+    studentId:String(value?.studentId || key),
+    studentName:String(value?.studentName || "Name not provided"),
+    className:String(value?.className ?? value?.class ?? ""),
+    amount:value?.amount ?? "—",
+    amountNum: parseAmount(value?.amount),
+    utr:String(value?.utr || "—"),
+    status:normalStatus(value?.status || "pending")
+  }));
+
+  renderApprovals();
+  renderApprovalChart();
+  renderClassAndAmountCharts();
+  updateMoneyTotals();
+}
+
+function updateMoneyTotals(){
+  const approvedTotal = allApprovals
+    .filter(a => a.status === "approved")
+    .reduce((sum, a) => sum + a.amountNum, 0);
+
+  const allTotal = allApprovals.reduce((sum, a) => sum + a.amountNum, 0);
+
+  $("totalAmount").textContent = "₹" + approvedTotal.toLocaleString("en-IN");
+  $("allAmount").textContent = "₹" + allTotal.toLocaleString("en-IN");
+}
+
+function renderApprovals(){
+  const body = $("approvalBody");
+  body.replaceChildren();
+
+  $("approvalTotal").textContent = allApprovals.length;
+  $("approvalPending").textContent = allApprovals.filter(a=>a.status==="pending").length;
+  $("approvalApproved").textContent = allApprovals.filter(a=>a.status==="approved").length;
+  $("approvalRejected").textContent = allApprovals.filter(a=>a.status==="rejected").length;
+
+  if(!allApprovals.length){
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
+    td.colSpan = 7;
+    td.textContent = "Koi request nahi mili. Student ki request computerExamApprovals me save honi chahiye.";
+    tr.append(td);
+    body.append(tr);
+    return;
+  }
+
+  allApprovals.forEach(student=>{
+    const tr = document.createElement("tr");
+
+    [
+      student.studentName,
+      student.studentId,
+      student.className ? "Class " + student.className : "—",
+      student.amount === "—" ? "—" : "₹" + student.amount,
+      student.utr
+    ].forEach(value=>{
+      const td = document.createElement("td");
+      td.textContent = String(value);
+      tr.append(td);
+    });
+
+    const statusTd = document.createElement("td");
+    const badge = document.createElement("span");
+    badge.className = "badge " + student.status;
+    badge.textContent = student.status;
+    statusTd.append(badge);
+    tr.append(statusTd);
+
+    const actionTd = document.createElement("td");
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    if(student.status !== "approved"){
+      const approve = document.createElement("button");
+      approve.className = "btn-small btn-approve";
+      approve.textContent = "Approve";
+      approve.addEventListener("click",()=>changeApproval(student,"approved"));
+      actions.append(approve);
+    }
+
+    if(student.status !== "rejected"){
+      const reject = document.createElement("button");
+      reject.className = "btn-small btn-reject";
+      reject.textContent = "Reject";
+      reject.addEventListener("click",()=>changeApproval(student,"rejected"));
+      actions.append(reject);
+    }
+
+    if(student.status === "approved" || student.status === "rejected"){
+      const reset = document.createElement("button");
+      reset.className = "btn-small btn-light";
+      reset.textContent = "Set Pending";
+      reset.addEventListener("click",()=>changeApproval(student,"pending"));
+      actions.append(reset);
+    }
+
+    actionTd.append(actions);
+    tr.append(actionTd);
+    body.append(tr);
+  });
+}
+
+function renderApprovalChart(){
+  const pending = allApprovals.filter(a=>a.status==="pending").length;
+  const approved = allApprovals.filter(a=>a.status==="approved").length;
+  const rejected = allApprovals.filter(a=>a.status==="rejected").length;
+
+  if(approvalChartInstance) approvalChartInstance.destroy();
+  const ctx = $("approvalChart").getContext("2d");
+  approvalChartInstance = new Chart(ctx, {
+    type: "doughnut",
+    data: {
+      labels: ["Pending", "Approved", "Rejected"],
+      datasets: [{
+        data: [pending, approved, rejected],
+        backgroundColor: COLORS.approval,
+        borderWidth: 0,
+        hoverOffset: 12,
+        hoverBorderWidth: 0
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: "bottom",
+          labels: {
+            padding: 18,
+            usePointStyle: true,
+            pointStyle: "circle",
+            font: { size: 13, weight: "600" }
+          }
+        }
+      },
+      cutout: "65%",
+      animation: {
+        animateRotate: true,
+        animateScale: true
+      }
+    }
+  });
+}
+
+function renderClassAndAmountCharts(){
+  const classMap = {};
+  const amountMap = {};
+
+  allApprovals.forEach(a => {
+    const cls = a.className ? "Class " + a.className : "Unknown";
+    classMap[cls] = (classMap[cls] || 0) + 1;
+    amountMap[cls] = (amountMap[cls] || 0) + a.amountNum;
+  });
+
+  const classes = Object.keys(classMap).sort((a,b) => {
+    const numA = parseInt(a.replace(/\D/g,"")) || 999;
+    const numB = parseInt(b.replace(/\D/g,"")) || 999;
+    return numA - numB;
+  });
+
+  const classCounts = classes.map(c => classMap[c]);
+  const classAmounts = classes.map(c => amountMap[c]);
+
+  // Dynamic colors for each class
+  const barColors = classes.map((_, i) => COLORS.vibrant[i % COLORS.vibrant.length]);
+
+  // ===== Class-wise Requests Chart =====
+  if(classChartInstance) classChartInstance.destroy();
+  const classCtx = $("classChart").getContext("2d");
+  classChartInstance = new Chart(classCtx, {
+    type: "bar",
+    data: {
+      labels: classes,
+      datasets: [{
+        label: "Requests",
+        data: classCounts,
+        backgroundColor: barColors,
+        borderRadius: 10,
+        borderSkipped: false,
+        maxBarThickness: 48,
+        hoverBackgroundColor: barColors.map(c => c + "dd")
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: "#0f172a",
+          titleFont: { size: 13 },
+          bodyFont: { size: 13 },
+          padding: 12,
+          cornerRadius: 8
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          grid: { color: "#f1f5f9" },
+          ticks: { precision: 0, font: { size: 12 } }
+        },
+        x: {
+          grid: { display: false },
+          ticks: { font: { size: 12, weight: "600" } }
+        }
+      },
+      animation: {
+        duration: 900,
+        easing: "easeOutQuart"
+      }
+    }
+  });
+
+  // ===== Class-wise Amount Chart =====
+  if(amountChartInstance) amountChartInstance.destroy();
+  const amountCtx = $("amountChart").getContext("2d");
+  amountChartInstance = new Chart(amountCtx, {
+    type: "bar",
+    data: {
+      labels: classes,
+      datasets: [{
+        label: "Amount (₹)",
+        data: classAmounts,
+        backgroundColor: barColors,
+        borderRadius: 10,
+        borderSkipped: false,
+        maxBarThickness: 48,
+        hoverBackgroundColor: barColors.map(c => c + "dd")
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: "#0f172a",
+          titleFont: { size: 13 },
+          bodyFont: { size: 13 },
+          padding: 12,
+          cornerRadius: 8,
+          callbacks: {
+            label: function(context) {
+              return "₹" + context.raw.toLocaleString("en-IN");
+            }
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          grid: { color: "#f1f5f9" },
+          ticks: {
+            font: { size: 12 },
+            callback: function(value) {
+              return "₹" + value.toLocaleString("en-IN");
+            }
+          }
+        },
+        x: {
+          grid: { display: false },
+          ticks: { font: { size: 12, weight: "600" } }
+        }
+      },
+      animation: {
+        duration: 900,
+        easing: "easeOutQuart"
+      }
+    }
+  });
+}
+
+async function changeApproval(student,newStatus){
+  if(!adminUser) return;
+  if(!["pending","approved","rejected"].includes(newStatus)) return;
+
+  const promptText = newStatus === "approved"
+    ? "Kya aap is student ko exam ki anumati dena chahte hain?"
+    : newStatus === "rejected"
+      ? "Kya aap is request ko reject karna chahte hain?"
+      : "Kya aap status ko Pending karna chahte hain?";
+
+  if(!confirm(promptText)) return;
+
+  try{
+    if(!await verifyAdmin(adminUser)) throw new Error("Admin permission nahi hai.");
+
+    await update(ref(db,"computerExamApprovals/" + student.approvalKey),{
+      status:newStatus,
+      updatedAt:Date.now(),
+      approvedBy:adminUser.uid
+    });
+
+    setMessage("approvalMessage",student.studentName + " ka status " + newStatus + " kar diya gaya.");
+    await loadApprovals();
+  }catch(error){
+    console.error("Approval update error:",error);
+    setMessage("approvalMessage","Approval update failed: " + error.message,true);
+  }
+}
+
+/* EXAM RESULTS */
+async function loadResults(){
+  if(!adminUser) return;
+
+  const snapshot = await get(ref(db,"computerExamAttempts"));
+  const raw = snapshot.exists() ? snapshot.val() : {};
+  const records = [];
+
+  for(const [uid,attempts] of Object.entries(raw || {})){
+    if(!attempts || typeof attempts !== "object") continue;
+
+    const singleAttempt =
+      "studentName" in attempts ||
+      "examTitle" in attempts ||
+      "status" in attempts;
+
+    const entries = singleAttempt
+      ? [[attempts.attemptId || "legacy",attempts]]
+      : Object.entries(attempts);
+
+    for(const [attemptId,attempt] of entries){
+      if(!attempt || typeof attempt !== "object") continue;
+
+      records.push({
+        ...attempt,
+        uid:attempt.uid || uid,
+        attemptId:attempt.attemptId || attemptId,
+        studentName:attempt.studentName || "Name not provided",
+        className:String(attempt.className ?? attempt.class ?? ""),
+        examTitle:attempt.examTitle || "Computer Exam",
+        status:normalStatus(attempt.status),
+        totalQuestions:Number(attempt.totalQuestions) || 50
+      });
+    }
+  }
+
+  allRecords = records;
+  renderTable();
+  renderAttemptChart();
+}
+
+function renderAttemptChart(){
+  const submitted = allRecords.filter(r=>r.status==="submitted").length;
+  const inProgress = allRecords.filter(r=>r.status==="inProgress").length;
+  const pending = allRecords.filter(r=>r.status==="pending").length;
+  const other = allRecords.length - submitted - inProgress - pending;
+
+  if(attemptChartInstance) attemptChartInstance.destroy();
+  const ctx = $("attemptChart").getContext("2d");
+  attemptChartInstance = new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels: ["Submitted", "In Progress", "Pending", "Other"],
+      datasets: [{
+        data: [submitted, inProgress, pending, other],
+        backgroundColor: ["#34d399", "#fbbf24", "#94a3b8", "#cbd5e1"],
+        borderRadius: 10,
+        borderSkipped: false,
+        maxBarThickness: 52,
+        hoverBackgroundColor: ["#10b981", "#f59e0b", "#64748b", "#94a3b8"]
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: "#0f172a",
+          padding: 12,
+          cornerRadius: 8
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          grid: { color: "#f1f5f9" },
+          ticks: { precision: 0 }
+        },
+        x: { grid: { display: false } }
+      },
+      animation: {
+        duration: 800,
+        easing: "easeOutQuart"
+      }
+    }
+  });
+}
+
+function renderTable(){
+  const search = $("searchBox").value.trim().toLowerCase();
+  const classFilter = $("classFilter").value;
+  const statusFilter = $("statusFilter").value;
+
+  const filtered = allRecords.filter(record=>{
+    const text = [
+      record.studentName,record.uid,record.className,
+      record.examTitle,record.status,record.attemptId
+    ].join(" ").toLowerCase();
+
+    return (!search || text.includes(search)) &&
+      (!classFilter || record.className === classFilter) &&
+      (!statusFilter || record.status === statusFilter);
+  });
+
+  $("totalCount").textContent = allRecords.length;
+  $("submittedCount").textContent = allRecords.filter(r=>r.status==="submitted").length;
+  $("progressCount").textContent = allRecords.filter(r=>r.status==="inProgress").length;
+
+  const submitted = allRecords.filter(r=>
+    r.status==="submitted" && r.score!=null && Number.isFinite(Number(r.score))
+  );
+
+  const average = submitted.length
+    ? submitted.reduce((sum,r)=>sum+Number(r.score)/Math.max(1,Number(r.totalQuestions)||1),0)/submitted.length*100
+    : 0;
+
+  $("averageScore").textContent = average.toFixed(1) + "%";
+  $("resultCount").textContent = filtered.length + " records";
+
+  const body = $("resultsBody");
+  body.replaceChildren();
+
+  if(!filtered.length){
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
+    td.colSpan = 7;
+    td.textContent = "Koi record nahi mila.";
+    tr.append(td);
+    body.append(tr);
+    return;
+  }
+
+  filtered.forEach(record=>{
+    const tr = document.createElement("tr");
+
+    [
+      record.studentName,
+      record.className ? "Class " + record.className : "—",
+      record.examTitle,
+      record.score==null ? "—" : record.score + " / " + record.totalQuestions
+    ].forEach(value=>{
+      const td = document.createElement("td");
+      td.textContent = String(value);
+      tr.append(td);
+    });
+
+    const statusCell = document.createElement("td");
+    const badge = document.createElement("span");
+    badge.className = "badge " +
+      (record.status==="submitted" ? "submitted" :
+       record.status==="inProgress" ? "inProgress" :
+       record.status==="pending" ? "pending" : "unknown");
+    badge.textContent = record.status;
+    statusCell.append(badge);
+    tr.append(statusCell);
+
+    const dateCell = document.createElement("td");
+    dateCell.textContent = formatDate(record.startedAt);
+    tr.append(dateCell);
+
+    const actionCell = document.createElement("td");
+    const viewButton = document.createElement("button");
+    viewButton.className = "btn-small btn-primary";
+    viewButton.textContent = "View Details";
+    viewButton.addEventListener("click",()=>openDetails(record));
+    actionCell.append(viewButton);
+    tr.append(actionCell);
+    body.append(tr);
+  });
+}
+
+function openDetails(record){
+  const content = $("detailContent");
+  content.replaceChildren();
+
+  const details = [
+    ["Student Name",record.studentName],
+    ["Class",record.className],
+    ["Exam",record.examTitle],
+    ["Student UID",record.uid],
+    ["Attempt ID",record.attemptId],
+    ["Status",record.status],
+    ["Score",record.score==null ? "Not submitted" : record.score+" / "+record.totalQuestions],
+    ["Started At",formatDate(record.startedAt)],
+    ["Submitted At",formatDate(record.submittedAt)],
+    ["Payment Status",record.paymentStatus || "—"]
+  ];
+
+  details.forEach(([label,value])=>{
+    const row = document.createElement("div");
+    row.className = "detail-row";
+    const title = document.createElement("strong");
+    title.textContent = label;
+    const p = document.createElement("p");
+    p.textContent = value==null || value==="" ? "—" : String(value);
+    row.append(title,p);
+    content.append(row);
+  });
+
+  const heading = document.createElement("h3");
+  heading.style.margin = "20px 0 10px";
+  heading.style.fontSize = "15px";
+  heading.textContent = "Saved Answers";
+  content.append(heading);
+
+  const answers = record.answers || {};
+  const keys = Object.keys(answers).sort((a,b)=>Number(a)-Number(b));
+
+  if(!keys.length){
+    const p = document.createElement("p");
+    p.className = "muted";
+    p.textContent = "Koi saved answer nahi mila.";
+    content.append(p);
+  }else{
+    keys.forEach(key=>{
+      const row = document.createElement("div");
+      row.className = "detail-row";
+      const p = document.createElement("p");
+      const answer = answers[key];
+      p.textContent = "Question " + (Number(key)+1) + ": " +
+        (typeof answer==="object" ? JSON.stringify(answer) : "Selected option " + (Number(answer)+1));
+      row.append(p);
+      content.append(row);
+    });
+  }
+
+  $("detailModal").style.display = "block";
+}
+
+$("closeModal").addEventListener("click",()=>{$("detailModal").style.display="none";});
+
+$("detailModal").addEventListener("click",event=>{
+  if(event.target === $("detailModal")) $("detailModal").style.display="none";
+});
+
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape") $("detailModal").style.display="none";
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1e3a8a">
+<title>Exam Syllabus | Bihar Academic Battle</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#172033;font:15px Arial,sans-serif}
+header{background:#1e3a8a;color:white;padding:16px}.head,main{max-width:1100px;margin:auto}.head{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:bold}
+main{padding:20px 14px}.panel{background:white;border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:0 3px 15px #0000000b}
+h1,h2{color:#1e3a8a;margin-top:0}h1{font-size:24px}.hint{color:#64748b;font-size:13px;line-height:1.5}
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.topic-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+label{display:block;font-weight:bold;font-size:13px;margin-bottom:6px}
+select,input{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;background:white;font:inherit}
+button,.back{border:0;border-radius:8px;padding:10px 14px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button{background:#1e3a8a;color:white}.back{background:white;color:#1e3a8a}
+.resource-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.resource{border:1px solid #e2e8f0;border-radius:10px;padding:15px;background:#fff}
+.resource h3{margin:0 0 8px;color:#1e3a8a;font-size:17px}.meta{color:#64748b;font-size:13px;line-height:1.6}
+.desc{white-space:pre-wrap;line-height:1.55}.download{display:inline-block;margin-top:12px;background:#0f766e;color:white;text-decoration:none;padding:9px 12px;border-radius:7px;font-weight:bold}
+.empty{text-align:center;color:#64748b;padding:30px 12px;border:1px dashed #cbd5e1;border-radius:10px}
+.error{color:#991b1b;background:#fee2e2;padding:12px;border-radius:8px;display:none}.error.show{display:block}
+.hidden{display:none!important}.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.topic-list{margin:12px 0 0;padding-left:24px;line-height:1.8}.topic-list li{padding:3px 0;border-bottom:1px solid #f1f5f9}
+.topic-card{border:1px solid #dbeafe;background:#f8fbff;border-radius:10px;padding:15px;margin-top:12px}
+.topic-card h3{margin:0;color:#1e3a8a;font-size:17px}.tag{display:inline-block;background:#dbeafe;color:#1e40af;border-radius:20px;padding:4px 9px;font-size:12px;font-weight:bold;margin:8px 0}
+@media(max-width:650px){.filters,.topic-filters,.resource-list{grid-template-columns:1fr}.panel{padding:15px}h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="brand">🎓 BIHAR ACADEMIC BATTLE</div><a class="back" href="./dashboard.html">← Dashboard</a></div></header>
+<main>
+<section class="panel">
+<h1>📘 Exam Syllabus & Important Chapters</h1>
+<p class="hint">School account से login करके class-wise और subject-wise महत्वपूर्ण chapters/topics देखें। Class और Subject चुनें, फिर View Chapters पर क्लिक करें।</p>
+<div class="top-actions"><button id="reloadBtn" type="button">↻ Refresh Published Resources</button><span id="loginStatus" class="hint" style="align-self:center">Login जाँचा जा रहा है...</span></div>
+</section>
+
+<section class="panel">
+<h2>📚 Class-wise Important Chapters / Topics</h2>
+<p class="hint">यह सूची आपके दिए गए NCERT Class 1–8 Important Chapters & Topics दस्तावेज़ से जोड़ी गई है।</p>
+<div class="filters topic-filters">
+  <div><label for="topicClass">कक्षा चुनें</label>
+    <select id="topicClass"><option value="">Select Class</option>
+      <option value="1">Class 1</option><option value="2">Class 2</option><option value="3">Class 3</option><option value="4">Class 4</option>
+      <option value="5">Class 5</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option>
+      <option value="9">Class 9</option><option value="10">Class 10</option><option value="11">Class 11</option><option value="12">Class 12</option>
+    </select>
+  </div>
+  <div><label for="topicSubject">विषय चुनें</label>
+    <select id="topicSubject" disabled><option value="">पहले कक्षा चुनें</option></select>
+  </div>
+</div>
+<div class="top-actions" style="margin-top:12px"><button id="viewTopicsBtn" type="button">View Chapters</button><button id="showAllTopicsBtn" type="button" style="background:#475569">Show All Subjects</button></div>
+<div id="topicResult" style="margin-top:14px"><div class="empty">कक्षा और विषय चुनकर View Chapters पर क्लिक करें।</div></div>
+<p class="hint" style="margin-top:14px">महत्वपूर्ण नोट: यह school-use shortlist है, official NCERT “important questions” list नहीं। Textbook edition और chapter titles बदल सकते हैं। अपने स्कूल की prescribed textbook के Contents page से मिलान करें।</p>
+</section>
+
+</main>
+
+<script type="module">
+import { auth, db } from "./firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
+import { ref, get } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-database.js";
+
+const $ = id => document.getElementById(id);
+const TOPIC_DATA = {"1":[{"subject":"English","book":"English – Mridang","topics":["Two Little Hands","Greetings","Picture Time","The Cap-seller and the Monkeys","A Farm","The Food We Eat","Anandi’s Rainbow"]},{"subject":"Hindi","book":"Hindi – Sarangi","topics":["Listening and speaking","स्वर और व्यंजन","चित्र देखकर शब्द/वाक्य","छोटी कविताएँ","कहानी-पठन","मेरा परिवार","आस-पास की वस्तुएँ"]},{"subject":"Mathematics","book":"Mathematics – Joyful Mathematics","topics":["Numbers and counting","Comparing quantities","Addition","Subtraction","Shapes","Patterns","Measurement"]},{"subject":"Environmental Awareness","book":"Environmental Awareness","topics":["Myself and my family","Food we eat","Clothes we wear","Our home and school","Plants around us","Animals around us","Water and cleanliness"]},{"subject":"Computer","book":"Computer (supplementary)","topics":["Parts of a computer","Uses of a computer","Keyboard and mouse","Monitor and CPU","Starting and shutting down","Using Paint / drawing tools","Computer lab rules"]}],"2":[{"subject":"English","book":"English – Mridang","topics":["Fun with Friends","Picture reading","It is Fun","Seeing without Seeing","Going Places","This is My Town","The Smart Monkey"]},{"subject":"Hindi","book":"Hindi – Sarangi","topics":["कविता-पठन और भाव","कहानी-पठन","सही शब्द चुनना","वाक्य बनाना","संज्ञा का परिचय","विलोम शब्द","चित्र-वर्णन"]},{"subject":"Mathematics","book":"Mathematics – Joyful Mathematics","topics":["Numbers and place value","Addition with regrouping","Subtraction with borrowing","Multiplication as equal groups","Shapes and patterns","Length and weight","Time and money"]},{"subject":"Environmental Awareness","book":"Environmental Awareness","topics":["Family and neighbourhood","Food habits","Water and its uses","Plants and animals","People who help us","Transport and communication","Safety and hygiene"]},{"subject":"Computer","book":"Computer (supplementary)","topics":["Computer parts and their functions","Keyboard keys","Mouse actions","Uses of computers at home/school","Drawing with Paint","Typing letters and numbers","Safe computer habits"]}],"3":[{"subject":"English","book":"English – Santoor","topics":["The Big Laddoo","The Magic Brush","My Robot","पेड़ों की सीख / nature-based reading","The Story of the Road","The Plant Fairy","A Little Fish Story"]},{"subject":"Hindi","book":"Hindi – Veena","topics":["कविता का भावार्थ","कहानी और पात्र","चित्र-वर्णन","अनुच्छेद लेखन","समानार्थी/विलोम शब्द","संज्ञा और सर्वनाम","पठन-बोध"]},{"subject":"Mathematics","book":"Mathematics – Maths Mela","topics":["What's in a Name?","Toy Joy","Double Century","Fun with Shapes","House of Hundreds – I","Fair Share","Time Goes On"]},{"subject":"Environmental Awareness","book":"The World Around Us – Our Wondrous World","topics":["Our Families and Communities","Going to a Mela","Celebrating Festivals","Getting to Know Plants","Plants and Animals Live Together","Living in Harmony","Water – A Precious Gift"]},{"subject":"Computer","book":"Computer (supplementary)","topics":["Computer system and its parts","Input and output devices","Keyboard and mouse practice","Paint: tools and shapes","Introduction to typing","Files and folders (basic)","Internet: uses and safety"]}],"4":[{"subject":"English","book":"English – Santoor","topics":["The Tinkling Bells","The Little Fir Tree","The Village Fair","The Wise King","The Scholar's Mother Tongue","The Giving Tree","Theatre and Us"]},{"subject":"Hindi","book":"Hindi – Veena","topics":["कविता-पठन","कहानी-पठन","अपठित गद्यांश","अनुच्छेद लेखन","पत्र/संदेश लेखन","विशेषण और क्रिया","मुहावरे और विलोम"]},{"subject":"Mathematics","book":"Mathematics – Maths Mela","topics":["Shapes Around Us","Pattern Around Us","Thousands Around Us","Sharing and Measuring","Equal Groups","Fun with Symmetry","Data Handling"]},{"subject":"Environmental Awareness","book":"The World Around Us – Our Wondrous World","topics":["Living Together","Exploring the World of Plants","The World of Animals","Food and Health","Water and Us","Our Environment","Mapping Our Neighbourhood"]},{"subject":"Computer","book":"Computer (supplementary)","topics":["Generations and types of computers","Hardware and software","Input/output/storage devices","Operating system and desktop","Word processing basics","Internet and web browsers","Cyber safety and passwords"]}],"5":[{"subject":"English","book":"English – Santoor","topics":["The Dream Catcher","The Rainbow","The Mystery of the Missing Necklace","The Adventures of the Mumbai Monkeys","The Magic of Teamwork","A Child's Garden","The World of Books"]},{"subject":"Hindi","book":"Hindi – Veena","topics":["कहानी और कविता का भाव","अपठित गद्यांश/पद्यांश","संज्ञा, सर्वनाम और विशेषण","काल और क्रिया","पत्र लेखन","अनुच्छेद/निबंध लेखन","मुहावरे और लोकोक्तियाँ"]},{"subject":"Mathematics","book":"Mathematics – Maths Mela","topics":["Large numbers","Four operations","Fractions","Decimals","Geometry and angles","Measurement","Data handling"]},{"subject":"Environmental Awareness","book":"The World Around Us – Our Wondrous World","topics":["Our Community and Governance","Health and Well-being","Water – A Shared Resource","Plants and Animals","Natural Disasters","Earth and Space","Protecting Our Environment"]},{"subject":"Computer","book":"Computer (supplementary)","topics":["Computer memory and storage","Operating system and file management","Word processor: formatting","Presentation software","Spreadsheet basics","Internet, email and search","Digital citizenship and cyber safety"]}],"6":[{"subject":"English","book":"English – Poorvi","topics":["A Bottle of Dew","The Raven and the Fox","The Unlikely Best Friends","Neem Baba","What a Bird Thought","Change of Heart","Hamara Bharat – Incredible India"]},{"subject":"Hindi","book":"Hindi – Malhar","topics":["मातृभूमि","गोल","पहली बूँद","हार की जीत","रहीम के दोहे","मेरी माँ","परीक्षा"]},{"subject":"Mathematics","book":"Mathematics – Ganita Prakash","topics":["Patterns in Mathematics","Lines and Angles","Number Play","Data Handling and Presentation","Prime Time","Perimeter and Area","Fractions"]},{"subject":"Science","book":"Science – Curiosity","topics":["The Wonderful World of Science","Diversity in the Living World","Mindful Eating","Exploring Magnets","Measurement of Length and Motion","Materials Around Us","Temperature and its Measurement"]},{"subject":"Social Science","book":"Social Science – Exploring Society: India and Beyond","topics":["Locating Places on the Earth","Oceans and Continents","Landforms and Life","Timeline and Sources of History","India, That Is Bharat","The Beginnings of Indian Civilisation","India’s Cultural Roots"]},{"subject":"Sanskrit","book":"Sanskrit (where prescribed)","topics":["वर्णपरिचय","शब्दरूप – परिचय","धातुरूप – परिचय","सरल वाक्य-रचना","संख्या-ज्ञान","चित्र-वर्णन","सरल संवाद"]},{"subject":"Computer","book":"Computer (supplementary)","topics":["Computer system and its components","Hardware, software and operating system","Memory and storage units","Word processing and formatting","Presentation creation","Internet, email and search skills","Cyber safety and digital footprint"]}],"7":[{"subject":"English","book":"English – Poorvi","topics":["Learning Together","The Tiny Teacher","Bringing Up Kari","Gopal and the Hilsa Fish","The Ashes that Made Trees Bloom","Quality","The Invention of Vita-Wonk"]},{"subject":"Hindi","book":"Hindi – Malhar","topics":["कविता-पाठ और भावार्थ","कहानी-पठन और सार","अपठित गद्यांश","संज्ञा, सर्वनाम, विशेषण","क्रिया और काल","पत्र/संवाद लेखन","अनुच्छेद लेखन"]},{"subject":"Mathematics","book":"Mathematics – Ganita Prakash","topics":["Large Numbers Around Us","Arithmetic Expressions","A Peek Beyond the Point","Expressions using Letter-Numbers","Parallel and Intersecting Lines","Number Play","Working with Fractions"]},{"subject":"Science","book":"Science – Curiosity","topics":["The Ever-Evolving World of Science","Exploring Substances: Acidic, Basic, and Neutral","Electricity: Circuits and their Components","The World of Metals and Non-metals","Changes Around Us","Adolescence: A Stage of Growth and Change","Heat Transfer in Nature"]},{"subject":"Social Science","book":"Social Science – Exploring Society","topics":["Geographical Diversity of India","Understanding the Past / historical sources","The Rise of New Ideas","The State, Government and Democracy","Local Government","Economic Activities","Environment and Resources"]},{"subject":"Sanskrit","book":"Sanskrit (where prescribed)","topics":["सुभाषितानि","दुर्बुद्धिः विनश्यति","स्वावलम्बनम्","हास्यबालकविसम्मेलनम्","पण्डिता रमाबाई","सदाचारः","सङ्कल्पः सिद्धिदायकः"]},{"subject":"Computer","book":"Computer (supplementary)","topics":["Number system and computer languages","Advanced word processing","Spreadsheet formulas and charts","Presentation with animations","Computer networks and Internet","Introduction to coding (Scratch/Python concepts)","Cyber security and responsible use"]}],"8":[{"subject":"English","book":"English – Poorvi","topics":["The Wit that Won Hearts","A Concrete Example","Wisdom Paves the Way","A Tale of Valour","Somebody's Mother","Verghese Kurien – I Too Had a Dream","The Case of the Fifth Word"]},{"subject":"Hindi","book":"Hindi – Malhar","topics":["कविता का भावार्थ और अलंकार","कहानी का सार एवं चरित्र-चित्रण","अपठित गद्यांश","वाक्य-भेद","समास और संधि","औपचारिक/अनौपचारिक पत्र","निबंध और संवाद लेखन"]},{"subject":"Mathematics","book":"Mathematics – Ganita Prakash","topics":["A Square and A Cube","Fractions in Disguise","Proportional Reasoning","Algebraic Expressions","Linear Equations","Geometry","Data Handling"]},{"subject":"Science","book":"Science – Curiosity","topics":["Exploring the Investigative World of Science","The Invisible Living World","Health: The Ultimate Treasure","Electricity: Magnetic and Heating Effects","Exploring Forces","Pressure, Winds, Storms, and Cyclones","Particulate Nature of Matter"]},{"subject":"Social Science","book":"Social Science – Exploring Society","topics":["Resources and Their Development","Land, Soil, Water, Natural Vegetation and Wildlife","Understanding the Constitution","Parliament and Law-making","Judiciary","Agriculture and Industries","Human Resources"]},{"subject":"Sanskrit","book":"Sanskrit (where prescribed)","topics":["सुभाषितानि","बिलस्य वाणी न कदापि मे श्रुता","भगवदज्जुकम्","संसारसागरस्य नायकाः","कण्टकेनैव कण्टकम्","गृहं शून्यं सुतां विना","भारतजनताऽहम्"]},{"subject":"Computer","book":"Computer (supplementary)","topics":["Computer networks and Internet protocols (basic)","HTML and web page structure","Python programming fundamentals","Algorithms and flowcharts","Spreadsheet functions and data charts","Database concepts","Online safety, privacy and digital citizenship"]}]};
+let records = [];
+
+function populateSubjects() {
+  const cls = $("topicClass").value;
+  const select = $("topicSubject");
+  select.replaceChildren();
+  if (!cls) {
+    select.add(new Option("पहले कक्षा चुनें", ""));
+    select.disabled = true;
+    return;
+  }
+  const rows = TOPIC_DATA[cls] || [];
+  const subjects = [...new Set(rows.map(x => x.subject))];
+  select.add(new Option("Select Subject", ""));
+  subjects.forEach(s => select.add(new Option(s, s)));
+  select.disabled = subjects.length === 0;
+}
+function renderTopics(showAll=false) {
+  const cls = $("topicClass").value;
+  const subject = $("topicSubject").value;
+  const out = $("topicResult");
+  if (!cls) {
+    out.innerHTML = '<div class="empty">कृपया पहले Class चुनें।</div>';
+    return;
+  }
+  const rows = TOPIC_DATA[cls] || [];
+  if (!rows.length) {
+    out.innerHTML = '<div class="empty">इस document में Class ' + cls + ' के chapters/topics उपलब्ध नहीं हैं। अभी Class 1 से 8 तक की सूची उपलब्ध है।</div>';
+    return;
+  }
+  const selected = showAll ? rows : rows.filter(x => x.subject === subject);
+  if (!selected.length) {
+    out.innerHTML = '<div class="empty">कृपया Subject चुनें।</div>';
+    return;
+  }
+  out.replaceChildren();
+  selected.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "topic-card";
+    const heading = document.createElement("h3");
+    heading.textContent = item.subject;
+    card.appendChild(heading);
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = "Class " + cls + " • " + item.topics.length + " Topics";
+    card.appendChild(tag);
+    const book = document.createElement("div");
+    book.className = "meta";
+    book.textContent = item.book;
+    card.appendChild(book);
+    const ol = document.createElement("ol");
+    ol.className = "topic-list";
+    item.topics.forEach(topic => {
+      const li = document.createElement("li");
+      li.textContent = topic;
+      ol.appendChild(li);
+    });
+    card.appendChild(ol);
+    out.appendChild(card);
+  });
+}
+$("topicClass").addEventListener("change", () => {
+  populateSubjects();
+  $("topicResult").innerHTML = '<div class="empty">अब Subject चुनें और View Chapters पर क्लिक करें।</div>';
+});
+$("viewTopicsBtn").addEventListener("click", () => renderTopics(false));
+$("showAllTopicsBtn").addEventListener("click", () => renderTopics(true));
+
+function normalizeRows(value) {
+  if (!value || typeof value !== "object") return [];
+  const rows=[];
+  function walk(node, path=[]) {
+    if (!node || typeof node !== "object") return;
+    const isRecord = !Array.isArray(node) && (node.title || node.name || node.fileUrl || node.pdfUrl || node.url || node.description || node.content || node.topics || node.chapters);
+    if (isRecord) { rows.push({...node, _path:path.join(" / ")}); return; }
+    Object.entries(node).forEach(([key,child])=>walk(child,[...path,key]));
+  }
+  walk(value);
+  return rows;
+}
+function valueOf(item, keys, fallback="") {
+  for (const key of keys) if (item[key] !== undefined && item[key] !== null && item[key] !== "") return item[key];
+  return fallback;
+}
+function safeLink(url) {
+  if (typeof url !== "string") return "";
+  try { const u=new URL(url,location.href); return ["http:","https:"].includes(u.protocol) ? u.href : ""; } catch { return ""; }
+}
+function render() {
+  const cls=$("classFilter").value, subject=$("subjectFilter").value, q=$("searchFilter").value.trim().toLowerCase();
+  const filtered=records.filter(item=>{
+    const itemClass=String(valueOf(item,["className","class","standard"],"")).replace(/^class\s*/i,"");
+    const itemSubject=String(valueOf(item,["subject","subjectName"],""));
+    const hay=[item.title,item.name,item.year,item.session,item.description,item.content,item.topics,item.chapters,item._path].flat().join(" ").toLowerCase();
+    return (!cls || itemClass===cls) && (!subject || itemSubject.toLowerCase()===subject.toLowerCase()) && (!q || hay.includes(q));
+  });
+  const list=$("resourceList"); list.replaceChildren();
+  if (!filtered.length) {
+    const empty=document.createElement("div");empty.className="empty";empty.style.gridColumn="1/-1";
+    empty.textContent=records.length ? "इस filter के अनुसार कोई record नहीं मिला।" : "अभी Firebase में कोई Published Resource नहीं है।";
+    list.appendChild(empty);return;
+  }
+  filtered.forEach(item=>{
+    const card=document.createElement("article");card.className="resource";
+    const title=document.createElement("h3");title.textContent=valueOf(item,["title","name"],"Exam Resource");card.appendChild(title);
+    const meta=document.createElement("div");meta.className="meta";
+    const metaParts=[["Class",valueOf(item,["className","class","standard"],"")],["Subject",valueOf(item,["subject","subjectName"],"")],["Year / Session",valueOf(item,["year","session","academicSession"],"")],["Exam",valueOf(item,["examType","type"],"")]].filter(x=>x[1]!=="");
+    meta.textContent=metaParts.map(x=>x.join(": ")).join(" • ") || item._path || "";card.appendChild(meta);
+    const description=valueOf(item,["description","content","syllabus","topics","chapters"],"");
+    if (description) {
+      const p=document.createElement("p");p.className="desc";
+      p.textContent=Array.isArray(description)?description.map((v,i)=>typeof v==="object"?`${i+1}. ${v.title||v.name||JSON.stringify(v)}`:`${i+1}. ${v}`).join("\\n"):typeof description==="object"?Object.values(description).map(v=>typeof v==="object"?(v.title||v.name||JSON.stringify(v)):v).join("\\n"):String(description);
+      card.appendChild(p);
+    }
+    const url=safeLink(valueOf(item,["fileUrl","pdfUrl","downloadUrl","url"],""));
+    if(url) { const a=document.createElement("a");a.className="download";a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="⬇ Open / Download";card.appendChild(a); }
+    list.appendChild(card);
+  });
+}
+async function loadData() {
+  $("pageError").classList.remove("show");
+  $("resourceList").innerHTML='<div class="empty">⏳ Data लोड हो रहा है...</div>';
+  try { const snap=await get(ref(db,"examSyllabus"));records=normalizeRows(snap.val());render(); }
+  catch(error) {
+    console.error(error);
+    $("pageError").textContent="Firebase से data नहीं मिल पाया। Database Rules और path जाँचें। "+(error.message||"");
+    $("pageError").classList.add("show");
+    $("resourceList").innerHTML='<div class="empty">Data load नहीं हुआ।</div>';
+  }
+}
+["classFilter","subjectFilter"].forEach(id=>$(id).addEventListener("change",render));
+$("searchFilter").addEventListener("input",render);
+$("reloadBtn").addEventListener("click",loadData);
+
+onAuthStateChanged(auth,async user=>{
+  if(!user) { location.replace("./login.html");return; }
+  try {
+    const schoolSnap=await get(ref(db,`schools/${user.uid}`));
+    if(!schoolSnap.exists()) throw new Error("School profile नहीं मिला।");
+    const school=schoolSnap.val();
+    if(school.status && school.status!=="active") throw new Error("School account active नहीं है।");
+    $("loginStatus").textContent="Logged in: "+(school.schoolName||school.name||user.email||"School");
+    await loadData();
+  } catch(error) {
+    $("pageError").textContent=error.message||"Login verification failed";
+    $("pageError").classList.add("show");
+    $("loginStatus").textContent="Verification failed";
+  }
+});
+</script>
+</body>
+</html>

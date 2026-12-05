@@ -1,0 +1,600 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f172a">
+<meta name="description" content="Bihar Academic Battle Previous Year Questions">
+<title>Previous Year Questions | Bihar Academic Battle</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+header {
+    background: linear-gradient(135deg, #0f172a, #1e40af);
+    color: white;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0 0 8px;
+    font-size: 27px;
+}
+
+header p {
+    margin: 0;
+    color: #dbeafe;
+}
+
+.container {
+    width: 94%;
+    max-width: 1000px;
+    margin: 25px auto;
+}
+
+.panel {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.07);
+    margin-bottom: 20px;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+select, button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+select {
+    border: 1px solid #cbd5e1;
+    background: white;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    color: white;
+    background: #2563eb;
+}
+
+button:hover {
+    opacity: .9;
+}
+
+.btn-green {
+    background: #16a34a;
+}
+
+.btn-dark {
+    background: #334155;
+}
+
+.btn-orange {
+    background: #ea580c;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.button-row button {
+    flex: 1;
+    min-width: 130px;
+}
+
+.status {
+    padding: 12px;
+    border-radius: 8px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.status.error {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.status.success {
+    background: #f0fdf4;
+    color: #15803d;
+}
+
+.info {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #475569;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.subject-title {
+    background: #1e40af;
+    color: white;
+    padding: 13px;
+    border-radius: 8px;
+    margin: 20px 0 12px;
+}
+
+.question {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 13px;
+    background: #fff;
+}
+
+.question h3 {
+    font-size: 16px;
+    margin: 0 0 12px;
+    line-height: 1.6;
+}
+
+.question-number {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 8px;
+}
+
+.option {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 10px;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.answer {
+    display: none;
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 7px;
+    background: #dcfce7;
+    color: #166534;
+    font-weight: bold;
+}
+
+.answer.show {
+    display: block;
+}
+
+.level {
+    display: inline-block;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 20px;
+    background: #e0e7ff;
+    color: #3730a3;
+    margin-left: 5px;
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+@media print {
+    header,
+    .controls-panel,
+    .button-row,
+    footer,
+    .answer-toggle {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+    }
+
+    .panel {
+        box-shadow: none;
+        border: none;
+    }
+
+    .answer {
+        display: block !important;
+    }
+
+    .question {
+        break-inside: avoid;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🏆 Bihar Academic Battle</h1>
+    <p>Previous Year Questions | Full NCERT Based</p>
+</header>
+
+<div class="container">
+
+    <div class="panel controls-panel">
+        <h2>📚 प्रश्न पत्र चुनें</h2>
+
+        <div class="controls">
+
+            <div>
+                <label for="classSelect">कक्षा चुनें</label>
+                <select id="classSelect">
+                    <option value="">-- कक्षा चुनें --</option>
+                    <option value="1">Class 1</option>
+                    <option value="2">Class 2</option>
+                    <option value="3">Class 3</option>
+                    <option value="4">Class 4</option>
+                    <option value="5">Class 5</option>
+                    <option value="6">Class 6</option>
+                    <option value="7">Class 7</option>
+                    <option value="8">Class 8</option>
+                    <option value="9">Class 9</option>
+                    <option value="10">Class 10</option>
+                    <option value="11">Class 11</option>
+                    <option value="12">Class 12</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="subjectSelect">विषय चुनें</label>
+                <select id="subjectSelect" disabled>
+                    <option value="">पहले कक्षा चुनें</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="button-row">
+            <button onclick="loadQuestions()">📖 प्रश्न दिखाएँ</button>
+            <button class="btn-green" onclick="toggleAllAnswers()">उत्तर दिखाएँ / छिपाएँ</button>
+            <button class="btn-dark" onclick="window.print()">🖨️ Print</button>
+            <button class="btn-orange" onclick="resetPage()">Reset</button>
+        </div>
+
+        <div id="status" class="status">
+            कृपया अपनी कक्षा चुनें।
+        </div>
+    </div>
+
+    <div class="panel" id="questionPanel">
+        <div class="info">
+            <span id="classInfo">Class: —</span>
+            <span id="sessionInfo">Session: —</span>
+            <span id="totalInfo">Total Questions: 0</span>
+        </div>
+
+        <div id="questionContainer">
+            <p style="text-align:center;color:#64748b;">
+                प्रश्न देखने के लिए कक्षा और विषय चुनें।
+            </p>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    © <span id="year"></span> Bihar Academic Battle | All Rights Reserved
+</footer>
+
+<script>
+"use strict";
+
+let currentData = null;
+let currentClass = "";
+let allAnswersVisible = false;
+
+const classSelect = document.getElementById("classSelect");
+const subjectSelect = document.getElementById("subjectSelect");
+const statusBox = document.getElementById("status");
+const questionContainer = document.getElementById("questionContainer");
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+/*
+  अलग-अलग क्लास की JSON फाइल इसी पते से लोड होगी:
+
+  questions/class-1.json
+  questions/class-2.json
+  ...
+  questions/class-12.json
+*/
+
+function showStatus(message, type = "") {
+    statusBox.textContent = message;
+    statusBox.className = "status";
+
+    if (type) {
+        statusBox.classList.add(type);
+    }
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+async function loadClassData(classNumber) {
+
+    if (!classNumber) {
+        return null;
+    }
+
+    const filePath = `questions/class-${classNumber}.json`;
+
+    showStatus(`Class ${classNumber} का प्रश्न बैंक लोड हो रहा है...`);
+
+    try {
+        const response = await fetch(filePath, {
+            cache: "no-cache"
+        });
+
+        if (!response.ok) {
+            throw new Error(
+                `File नहीं मिली: ${filePath} (HTTP ${response.status})`
+            );
+        }
+
+        const data = await response.json();
+
+        if (!data || !data.subjects || typeof data.subjects !== "object") {
+            throw new Error("JSON फाइल का format सही नहीं है।");
+        }
+
+        if (Number(data.class) !== Number(classNumber)) {
+            throw new Error("JSON फाइल में class number गलत है।");
+        }
+
+        return data;
+
+    } catch (error) {
+        console.error(error);
+        showStatus(
+            `प्रश्न बैंक लोड नहीं हुआ। ${error.message}`,
+            "error"
+        );
+        return null;
+    }
+}
+
+classSelect.addEventListener("change", async function () {
+
+    const selectedClass = this.value;
+
+    currentData = null;
+    currentClass = "";
+    subjectSelect.innerHTML =
+        '<option value="">विषय चुनें</option>';
+    subjectSelect.disabled = true;
+
+    questionContainer.innerHTML = "";
+    document.getElementById("classInfo").textContent = "Class: —";
+    document.getElementById("sessionInfo").textContent = "Session: —";
+    document.getElementById("totalInfo").textContent = "Total Questions: 0";
+
+    if (!selectedClass) {
+        showStatus("कृपया कक्षा चुनें।");
+        return;
+    }
+
+    const data = await loadClassData(selectedClass);
+
+    if (!data) {
+        return;
+    }
+
+    currentData = data;
+    currentClass = selectedClass;
+
+    const subjects = Object.keys(data.subjects);
+
+    if (subjects.length === 0) {
+        showStatus("इस कक्षा में कोई विषय उपलब्ध नहीं है।", "error");
+        return;
+    }
+
+    subjects.forEach(subject => {
+        const option = document.createElement("option");
+        option.value = subject;
+        option.textContent = subject;
+        subjectSelect.appendChild(option);
+    });
+
+    subjectSelect.disabled = false;
+
+    document.getElementById("classInfo").textContent =
+        `Class: ${data.class}`;
+
+    document.getElementById("sessionInfo").textContent =
+        `Session: ${data.session || "—"}`;
+
+    showStatus(
+        `Class ${selectedClass} का प्रश्न बैंक सफलतापूर्वक लोड हो गया।`,
+        "success"
+    );
+
+    loadQuestions();
+});
+
+function loadQuestions() {
+
+    if (!currentData) {
+        showStatus("पहले उपलब्ध कक्षा चुनें।", "error");
+        return;
+    }
+
+    const selectedSubject = subjectSelect.value;
+
+    if (!selectedSubject) {
+        showStatus("कृपया विषय चुनें।", "error");
+        return;
+    }
+
+    const questions = currentData.subjects[selectedSubject];
+
+    if (!Array.isArray(questions) || questions.length === 0) {
+        questionContainer.innerHTML =
+            "<p>इस विषय के प्रश्न उपलब्ध नहीं हैं।</p>";
+
+        document.getElementById("totalInfo").textContent =
+            "Total Questions: 0";
+
+        return;
+    }
+
+    allAnswersVisible = false;
+
+    let html = `
+        <h2 class="subject-title">
+            ${escapeHTML(selectedSubject)}
+        </h2>
+    `;
+
+    questions.forEach((question, index) => {
+
+        const options = Array.isArray(question.options)
+            ? question.options
+            : [];
+
+        const level = question.level
+            ? `<span class="level">${escapeHTML(question.level)}</span>`
+            : "";
+
+        const optionsHTML = options.map((option, optionIndex) => `
+            <div class="option">
+                <strong>${String.fromCharCode(65 + optionIndex)}.</strong>
+                ${escapeHTML(option)}
+            </div>
+        `).join("");
+
+        html += `
+            <div class="question">
+
+                <h3>
+                    <span class="question-number">
+                        Q${escapeHTML(question.id ?? index + 1)}.
+                    </span>
+                    ${escapeHTML(question.question)}
+                    ${level}
+                </h3>
+
+                <div class="options">
+                    ${optionsHTML}
+                </div>
+
+                <div class="answer">
+                    सही उत्तर:
+                    ${escapeHTML(question.answer ?? "उपलब्ध नहीं")}
+                </div>
+
+            </div>
+        `;
+    });
+
+    questionContainer.innerHTML = html;
+
+    document.getElementById("totalInfo").textContent =
+        `Total Questions: ${questions.length}`;
+
+    showStatus(
+        `${selectedSubject} के ${questions.length} प्रश्न दिखाए जा रहे हैं।`,
+        "success"
+    );
+}
+
+function toggleAllAnswers() {
+
+    const answers = document.querySelectorAll(".answer");
+
+    if (answers.length === 0) {
+        showStatus("पहले प्रश्न लोड करें।", "error");
+        return;
+    }
+
+    allAnswersVisible = !allAnswersVisible;
+
+    answers.forEach(answer => {
+        answer.classList.toggle("show", allAnswersVisible);
+    });
+
+    showStatus(
+        allAnswersVisible
+            ? "सभी सही उत्तर दिखाए जा रहे हैं।"
+            : "सभी उत्तर छिपा दिए गए हैं।",
+        "success"
+    );
+}
+
+function resetPage() {
+
+    classSelect.value = "";
+
+    subjectSelect.innerHTML =
+        '<option value="">पहले कक्षा चुनें</option>';
+
+    subjectSelect.disabled = true;
+
+    currentData = null;
+    currentClass = "";
+    allAnswersVisible = false;
+
+    questionContainer.innerHTML = `
+        <p style="text-align:center;color:#64748b;">
+            प्रश्न देखने के लिए कक्षा और विषय चुनें।
+        </p>
+    `;
+
+    document.getElementById("classInfo").textContent = "Class: —";
+    document.getElementById("sessionInfo").textContent = "Session: —";
+    document.getElementById("totalInfo").textContent = "Total Questions: 0";
+
+    showStatus("पेज Reset हो गया है।");
+}
+</script>
+
+</body>
+</html>

@@ -1910,11 +1910,55 @@ function renderSchools(){
       <button class="btn-small btn-light" data-school-detail="${esc(s._key)}">Details</button>
       <button class="btn-small btn-primary" data-school-publish="${esc(s._key)}">Admit Card</button>
       <button class="btn-small btn-green" data-school-result="${esc(s._key)}">Results</button>
+      <button class="btn-small btn-danger" data-school-delete="${esc(s._key)}">Delete School</button>
     </td>
   </tr>`).join(""):'<tr><td colspan="7">No schools found.</td></tr>';
   $("schoolsTable").querySelectorAll("[data-school-detail]").forEach(b=>b.onclick=()=>showSchoolDetails(b.dataset.schoolDetail));
   $("schoolsTable").querySelectorAll("[data-school-publish]").forEach(b=>b.onclick=()=>{$("publishSchool").value=b.dataset.schoolPublish;renderSelectedSchoolStudents();openSection("publishSection")});
   $("schoolsTable").querySelectorAll("[data-school-result]").forEach(b=>b.onclick=()=>{$("resultSchool").value=b.dataset.schoolResult;loadResultStudents();openSection("resultPublishSection")});
+  $("schoolsTable").querySelectorAll("[data-school-delete]").forEach(b=>b.onclick=()=>deleteSchoolConfirm(b.dataset.schoolDelete));
+}
+
+// Permanently remove a school's Realtime Database data and all linked student/result/payment records.
+// Firebase Authentication users cannot be deleted from a browser client; that requires a trusted Admin SDK backend.
+async function deleteSchoolConfirm(uid){
+  if(!state.isAdmin||!state.user) return toast("Admin login required.",true);
+  const school=state.schools.find(s=>s._key===uid);
+  if(!school) return toast("School record not found.",true);
+  const schoolName=text(school,"schoolName","name")||uid;
+  const schoolCode=text(school,"schoolCode")||uid;
+  const linkedStudents=state.students.filter(s=>s._schoolUid===uid || String(s.schoolUid||s.schoolId||s.schoolKey||"")===uid);
+  const confirmation=`WARNING: यह कार्रवाई वापस नहीं हो सकती।\n\nSchool: ${schoolName}\nCode/UID: ${schoolCode}\nLinked students found: ${linkedStudents.length}\n\nयह School profile, nested students, global linked student registrations, Admit Card settings, Results और Bulk Payment requests को permanently delete करेगी।\n\nजारी रखने के लिए नीचे स्कूल कोड/UID टाइप करें।`;
+  if(!confirm(confirmation)) return;
+  const typed=prompt(`Confirm deletion: ${schoolCode}`);
+  if(typed===null || typed.trim()!==schoolCode) return toast("School deletion cancelled: confirmation did not match.",true);
+  const buttons=[...document.querySelectorAll(`[data-school-delete="${CSS.escape(uid)}"]`)];
+  buttons.forEach(b=>{b.disabled=true;b.textContent="Deleting…"});
+  try{
+    // Read the global registration index as it can contain records not nested under /schools/{uid}.
+    const globalSnap=await get(ref(db,"studentRegistrations"));
+    const updates={};
+    updates[`schools/${uid}`]=null;
+    updates[`schoolAdmitCardSettings/${uid}`]=null;
+    updates[`schoolResultSettings/${uid}`]=null;
+    updates[`schoolResults/${uid}`]=null;
+    updates[`bulkPaymentRequests/${uid}`]=null;
+    if(globalSnap.exists()){
+      for(const [studentId,student] of Object.entries(globalSnap.val()||{})){
+        const linked=String(student?.schoolUid||student?.schoolId||student?.schoolKey||"");
+        if(linked===uid) updates[`studentRegistrations/${studentId}`]=null;
+      }
+    }
+    await update(ref(db),updates);
+    toast(`School and linked database records deleted: ${schoolName}`);
+    await loadAll();
+    // The school's Firebase Authentication login account is not deleted by this browser-only action.
+    showMessage("globalMessage",`School data deleted. Note: Firebase Authentication login account (${text(school,"loginEmail","email")||"email not listed"}) still exists and must be removed securely through an Admin SDK backend/Cloud Function.`,true);
+  }catch(err){
+    console.error("School deletion failed:",err);
+    toast("School deletion failed: "+err.message,true);
+    buttons.forEach(b=>{b.disabled=false;b.textContent="Delete School"});
+  }
 }
 
 function renderStudents(){

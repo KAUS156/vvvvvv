@@ -93,13 +93,13 @@ th{background:#f8fafc;font-size:12px}
 <body>
 <header>
   <div class="head">
-    <div class="brand">🎓 BIHAR ACADEMIC BATTLE</div>
+    <div class="brand"> BIHAR ACADEMIC BATTLE</div>
     <button id="logoutBtn" class="logout" type="button">Logout</button>
   </div>
 </header>
 
 <main>
-  <div id="loading" class="panel">⏳ School dashboard लोड हो रहा है...</div>
+  <div id="loading" class="panel"> School dashboard लोड हो रहा है...</div>
   <div id="pageError" class="message error"></div>
 
   <div id="page" class="hidden">
@@ -119,7 +119,7 @@ th{background:#f8fafc;font-size:12px}
     </section>
 
     <section class="panel no-print" id="schoolProfilePanel">
-      <h2>🏫 School Profile Update</h2>
+      <h2> School Profile Update</h2>
       <p class="hint">अपने स्कूल की जानकारी यहाँ अपडेट करें। School Code, Login Email और Account Status केवल Admin बदल सकता है।</p>
       <form id="schoolProfileForm">
         <div class="profile-grid">
@@ -132,7 +132,7 @@ th{background:#f8fafc;font-size:12px}
           <div class="field"><label for="profileState">State</label><input id="profileState" maxlength="100"></div>
         </div>
         <div class="profile-actions">
-          <button class="primary" id="saveProfileBtn" type="submit">💾 Save Profile</button>
+          <button class="primary" id="saveProfileBtn" type="submit"> Save Profile</button>
           <button class="secondary" id="resetProfileBtn" type="button">Reset Changes</button>
         </div>
         <div id="profileMessage" class="message" role="status"></div>
@@ -140,16 +140,16 @@ th{background:#f8fafc;font-size:12px}
     </section>
 
     <section class="panel no-print" id="studyResourcesPanel">
-      <h2>📚 Exam Study Resources</h2>
+      <h2> Exam Study Resources</h2>
       <p class="hint">पिछले वर्षों के प्रश्नपत्र और परीक्षा का सिलेबस यहाँ देखें। विद्यार्थी भी इन संसाधनों से तैयारी कर सकते हैं।</p>
       <div class="actions">
-        <a class="resource-link" href="/Previous-Year-Questions/index.html">📄 Previous Year Exam</a>
+        <a class="resource-link" href="/Previous-Year-Questions/index.html">Previous Year Exam</a>
         <a class="resource-link alt" href="./exam-syllabus.html">📘 Exam Syllabus</a>
       </div>
     </section>
 
     <section class="panel no-print">
-      <h2>📅 Academic Session & Admit Card</h2>
+      <h2> Academic Session & Admit Card</h2>
       <div class="session-row">
         <div class="field">
           <label for="sessionSelect">Academic Session</label>
@@ -169,7 +169,7 @@ th{background:#f8fafc;font-size:12px}
     </section>
 
     <section class="panel no-print" id="formPanel">
-      <h2 id="formTitle">📝 विद्यार्थी Registration</h2>
+      <h2 id="formTitle"> विद्यार्थी Registration</h2>
       <form id="studentForm">
         <input type="hidden" id="studentId">
         <div class="grid">
@@ -223,7 +223,7 @@ th{background:#f8fafc;font-size:12px}
         <div class="info"><small>Payment Status</small><strong id="bulkPaymentStatus">Not Submitted</strong></div>
       </div>
       <div class="actions">
-        <button class="primary" id="openPaymentReceiptBtn" type="button" disabled>🧾 View / Download Payment Receipt</button>
+        <button class="primary" id="openPaymentReceiptBtn" type="button" disabled> View / Download Payment Receipt</button>
       </div>
       <div id="bulkPaymentBox" class="hidden">
         <p><strong>PhonePe / Google Pay / UPI — Total Amount Pay करें</strong></p>
@@ -234,7 +234,7 @@ th{background:#f8fafc;font-size:12px}
         <div style="text-align:center;margin:10px 0 6px;font-size:22px;font-weight:bold;color:#1e3a8a" id="bulkPayAmountLabel">Pay ₹0</div>
         <img id="bulkUpiQr" src="" alt="Dynamic UPI QR with total amount" width="280" height="280" style="display:block;width:min(100%,280px);height:auto;margin:8px auto 12px;border:1px solid #e2e8f0;border-radius:12px;background:#fff">
         <div class="actions" style="justify-content:center;margin-top:4px">
-          <a id="bulkUpiPayLink" class="resource-link" href="#" target="_blank" rel="noopener">📱 UPI App में खोलें (Amount Fixed)</a>
+          <a id="bulkUpiPayLink" class="resource-link" href="#" target="_blank" rel="noopener"> UPI App में खोलें (Amount Fixed)</a>
         </div>
         <p class="hint" style="text-align:center;margin-top:10px">QR scan करें या ऊपर बटन दबाएँ — amount पहले से भरी होगी। Payment के बाद UTR / Transaction ID भरें।</p>
         <div class="grid">
@@ -247,7 +247,7 @@ th{background:#f8fafc;font-size:12px}
     </section>
 
     <section class="panel hidden" id="paymentReceiptPanel">
-      <h2>🧾 Bulk Payment Receipt</h2>
+      <h2> Bulk Payment Receipt</h2>
       <p class="hint">Admin द्वारा payment approve होने के बाद आपकी फीस की receipt यहाँ उपलब्ध होगी। Admin delete कर दे तो receipt भी हट जाएगी।</p>
       <div id="paymentReceiptContent"></div>
       <div class="actions no-print">

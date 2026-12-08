@@ -2,7 +2,7 @@
   "session": "2025-26",
   "tag": "BAB",
   "class": 6,
-  "note": "Easy + Moderate | Full NCERT based | Same for all schools",
+  "note": "Easy + Moderate + Hard | Full NCERT based | Same for all schools",
   "subjects": {
     "Hindi": [
       {"id": 1, "question": "संज्ञा किसे कहते हैं?", "options": ["नाम की जाति", "किसी व्यक्ति, वस्तु या स्थान के नाम को", "केवल व्यक्ति के नाम को", "केवल वस्तु के नाम को"], "answer": "किसी व्यक्ति, वस्तु या स्थान के नाम को", "level": "easy"},
@@ -54,7 +54,12 @@
       {"id": 47, "question": "निम्न में से पुल्लिंग शब्द कौन-सा है?", "options": ["लड़की", "गाय", "लड़का", "बिल्ली"], "answer": "लड़का", "level": "easy"},
       {"id": 48, "question": "'बच्चा' शब्द का बहुवचन क्या है?", "options": ["बच्चे", "बच्चों", "बच्चा", "बच्ची"], "answer": "बच्चे", "level": "easy"},
       {"id": 49, "question": "'आना' का विलोम शब्द क्या है?", "options": ["जाना", "रुकना", "बैठना", "सोना"], "answer": "जाना", "level": "easy"},
-      {"id": 50, "question": "निम्न में से स्त्रीलिंग शब्द कौन-सा है?", "options": ["घोड़ा", "कुत्ता", "बकरा", "गाय"], "answer": "गाय", "level": "easy"}
+      {"id": 50, "question": "निम्न में से स्त्रीलिंग शब्द कौन-सा है?", "options": ["घोड़ा", "कुत्ता", "बकरा", "गाय"], "answer": "गाय", "level": "easy"},
+      {"id": 51, "question": "“लड़की किताब पढ़ रही है” वाक्य में संज्ञा, क्रिया और विशेषण पहचानिए।", "options": ["लड़की-संज्ञा, पढ़ रही है-क्रिया, किताब-विशेषण", "लड़की-संज्ञा, किताब-संज्ञा, पढ़ रही है-क्रिया", "लड़की-विशेषण, किताब-संज्ञा, पढ़ रही है-क्रिया", "कोई नहीं"], "answer": "लड़की-संज्ञा, किताब-संज्ञा, पढ़ रही है-क्रिया", "level": "hard"},
+      {"id": 52, "question": "‘गाय’ और ‘घोड़ा’ शब्दों का सही लिंग व बहुवचन क्या है?", "options": ["गाय-स्त्रीलिंग (गायें), घोड़ा-पुल्लिंग (घोड़े)", "गाय-पुल्लिंग, घोड़ा-स्त्रीलिंग", "दोनों पुल्लिंग", "दोनों स्त्रीलिंग"], "answer": "गाय-स्त्रीलिंग (गायें), घोड़ा-पुल्लिंग (घोड़े)", "level": "hard"},
+      {"id": 53, "question": "निम्न में से कौन-सा वाक्य लिंग और वचन दोनों की दृष्टि से शुद्ध है?", "options": ["लड़कियाँ स्कूल जा रहा है।", "लड़के स्कूल जा रही हैं।", "लड़कियाँ स्कूल जा रही हैं।", "लड़का स्कूल जा रही है।"], "answer": "लड़कियाँ स्कूल जा रही हैं।", "level": "hard"},
+      {"id": 54, "question": "‘पुस्तक’ शब्द का बहुवचन बनाते समय कौन-सा नियम लागू होता है?", "options": ["अंतिम ‘अ’ को ‘ए’ करना", "अंतिम ‘क’ को ‘कें’ करना", "कोई परिवर्तन नहीं", "‘पुस्तकें’ बनाना"], "answer": "‘पुस्तकें’ बनाना", "level": "hard"},
+      {"id": 55, "question": "निम्न में से कौन-सा शब्द समूह सही है?", "options": ["सुंदर लड़का दौड़ रहा है।", "सुंदर लड़की दौड़ रहा है।", "सुंदर लड़के दौड़ रही है।", "सुंदर लड़कियाँ दौड़ रहा है।"], "answer": "सुंदर लड़का दौड़ रहा है।", "level": "hard"}
     ],
     "English": [
       {"id": 1, "question": "How many letters are there in the English alphabet?", "options": ["24", "25", "26", "27"], "answer": "26", "level": "easy"},
@@ -106,7 +111,12 @@
       {"id": 47, "question": "How many fingers do we have in one hand?", "options": ["4", "5", "6", "10"], "answer": "5", "level": "easy"},
       {"id": 48, "question": "Which is the last letter of the alphabet?", "options": ["X", "Y", "Z", "W"], "answer": "Z", "level": "easy"},
       {"id": 49, "question": "Which is the first letter of the alphabet?", "options": ["B", "A", "C", "D"], "answer": "A", "level": "easy"},
-      {"id": 50, "question": "What is the colour of an apple (generally)?", "options": ["Blue", "Red", "Black", "Purple"], "answer": "Red", "level": "easy"}
+      {"id": 50, "question": "What is the colour of an apple (generally)?", "options": ["Blue", "Red", "Black", "Purple"], "answer": "Red", "level": "easy"},
+      {"id": 51, "question": "Choose the correct sentence:", "options": ["She go to school every day.", "She goes to school every day.", "She going to school every day.", "She gone to school every day."], "answer": "She goes to school every day.", "level": "hard"},
+      {"id": 52, "question": "What is the plural of 'Knife'?", "options": ["Knifes", "Knives", "Knifees", "Knive"], "answer": "Knives", "level": "hard"},
+      {"id": 53, "question": "Identify the adjective in the sentence: 'The beautiful girl is dancing.'", "options": ["girl", "is", "beautiful", "dancing"], "answer": "beautiful", "level": "hard"},
+      {"id": 54, "question": "Rewrite using the opposite of the underlined word: 'The big dog is sleeping.'", "options": ["The small dog is sleeping.", "The tall dog is sleeping.", "The fat dog is sleeping.", "The thin dog is sleeping."], "answer": "The small dog is sleeping.", "level": "hard"},
+      {"id": 55, "question": "Which sentence has a Proper Noun?", "options": ["The boy is playing.", "Ram is playing in the park.", "A girl is reading.", "Children are running."], "answer": "Ram is playing in the park.", "level": "hard"}
     ],
     "Maths": [
       {"id": 1, "question": "What is 245 + 355?", "options": ["590", "600", "610", "620"], "answer": "600", "level": "easy"},
@@ -158,7 +168,12 @@
       {"id": 47, "question": "What is 25 × 20?", "options": ["480", "500", "520", "540"], "answer": "500", "level": "easy"},
       {"id": 48, "question": "What is 500 ÷ 20?", "options": ["23", "24", "25", "26"], "answer": "25", "level": "easy"},
       {"id": 49, "question": "What comes after 9999?", "options": ["9998", "10000", "10001", "9997"], "answer": "10000", "level": "easy"},
-      {"id": 50, "question": "What is 723 + 277?", "options": ["999", "1000", "1001", "1002"], "answer": "1000", "level": "moderate"}
+      {"id": 50, "question": "What is 723 + 277?", "options": ["999", "1000", "1001", "1002"], "answer": "1000", "level": "moderate"},
+      {"id": 51, "question": "A number when divided by 15 gives quotient 18 and remainder 7. What is the number?", "options": ["277", "270", "285", "265"], "answer": "277", "level": "hard"},
+      {"id": 52, "question": "Find the difference between the greatest and smallest 4-digit numbers formed by digits 3, 0, 7, 5 (no repetition).", "options": ["6174", "6084", "6264", "5994"], "answer": "6174", "level": "hard"},
+      {"id": 53, "question": "What is the place value of 7 in 67543?", "options": ["7", "70", "700", "7000"], "answer": "7000", "level": "hard"},
+      {"id": 54, "question": "Which of the following is divisible by both 4 and 9?", "options": ["1236", "1248", "1254", "1260"], "answer": "1260", "level": "hard"},
+      {"id": 55, "question": "The perimeter of a square is 64 cm. What is the length of one side?", "options": ["12 cm", "14 cm", "16 cm", "18 cm"], "answer": "16 cm", "level": "hard"}
     ],
     "Science": [
       {"id": 1, "question": "How many sense organs do we have?", "options": ["3", "4", "5", "6"], "answer": "5", "level": "easy"},
@@ -210,7 +225,12 @@
       {"id": 47, "question": "Which of these lives on land?", "options": ["Fish", "Whale", "Lion", "Shark"], "answer": "Lion", "level": "easy"},
       {"id": 48, "question": "What do we get from cows?", "options": ["Wool", "Milk", "Honey", "Silk"], "answer": "Milk", "level": "easy"},
       {"id": 49, "question": "Plants need ________ to grow.", "options": ["Darkness", "Sunlight", "Only water", "Only air"], "answer": "Sunlight", "level": "easy"},
-      {"id": 50, "question": "Which part of the plant is green and makes food?", "options": ["Root", "Stem", "Leaf", "Flower"], "answer": "Leaf", "level": "easy"}
+      {"id": 50, "question": "Which part of the plant is green and makes food?", "options": ["Root", "Stem", "Leaf", "Flower"], "answer": "Leaf", "level": "easy"},
+      {"id": 51, "question": "Why do plants need both sunlight and carbon dioxide?", "options": ["To make food", "To breathe only", "To grow roots", "To produce flowers"], "answer": "To make food", "level": "hard"},
+      {"id": 52, "question": "Which of the following is a correct food chain?", "options": ["Grass → Deer → Lion", "Lion → Deer → Grass", "Deer → Grass → Lion", "Grass → Lion → Deer"], "answer": "Grass → Deer → Lion", "level": "hard"},
+      {"id": 53, "question": "What happens if a plant does not get sunlight for many days?", "options": ["It grows faster", "It cannot make food and becomes weak", "It produces more flowers", "Nothing happens"], "answer": "It cannot make food and becomes weak", "level": "hard"},
+      {"id": 54, "question": "Why should we brush our teeth twice a day?", "options": ["To make them white only", "To remove food particles and prevent germs", "To make them longer", "No special reason"], "answer": "To remove food particles and prevent germs", "level": "hard"},
+      {"id": 55, "question": "Which of these is NOT a characteristic of living things?", "options": ["They grow", "They need food", "They can move by themselves", "They are made of plastic"], "answer": "They are made of plastic", "level": "hard"}
     ],
     "SST": [
       {"id": 1, "question": "What is the capital of India?", "options": ["Mumbai", "New Delhi", "Kolkata", "Chennai"], "answer": "New Delhi", "level": "easy"},
@@ -262,7 +282,12 @@
       {"id": 47, "question": "We should not play on the ________.", "options": ["Ground", "Park", "Road", "Garden"], "answer": "Road", "level": "easy"},
       {"id": 48, "question": "Who is known as the Iron Man of India?", "options": ["Jawaharlal Nehru", "Sardar Vallabhbhai Patel", "Mahatma Gandhi", "Subhash Chandra Bose"], "answer": "Sardar Vallabhbhai Patel", "level": "moderate"},
       {"id": 49, "question": "Which is the largest democracy in the world?", "options": ["USA", "China", "India", "Russia"], "answer": "India", "level": "easy"},
-      {"id": 50, "question": "We live in which state (for Bihar students)?", "options": ["Bihar", "UP", "Delhi", "Mumbai"], "answer": "Bihar", "level": "easy"}
+      {"id": 50, "question": "We live in which state (for Bihar students)?", "options": ["Bihar", "UP", "Delhi", "Mumbai"], "answer": "Bihar", "level": "easy"},
+      {"id": 51, "question": "Why do we celebrate Republic Day on 26 January?", "options": ["India got freedom", "Constitution of India came into force", "Gandhi Ji was born", "Nehru became PM"], "answer": "Constitution of India came into force", "level": "hard"},
+      {"id": 52, "question": "What is the difference between Independence Day and Republic Day?", "options": ["No difference", "Independence Day - Freedom from British, Republic Day - Constitution came into force", "Both are same", "Republic Day is for children"], "answer": "Independence Day - Freedom from British, Republic Day - Constitution came into force", "level": "hard"},
+      {"id": 53, "question": "Who wrote the national anthem and in which language?", "options": ["Rabindranath Tagore - Bengali", "Bankim Chandra - Hindi", "Mahatma Gandhi - English", "Nehru - Sanskrit"], "answer": "Rabindranath Tagore - Bengali", "level": "hard"},
+      {"id": 54, "question": "Why is India called the largest democracy in the world?", "options": ["Because of its size", "Because every adult has the right to vote", "Because of its population only", "Because of its army"], "answer": "Because every adult has the right to vote", "level": "hard"},
+      {"id": 55, "question": "The national flag of India has three colours. What do they represent?", "options": ["Saffron - courage, White - peace, Green - prosperity", "Red - blood, White - peace, Green - trees", "Saffron - religion, White - purity, Green - nature", "None of these"], "answer": "Saffron - courage, White - peace, Green - prosperity", "level": "hard"}
     ],
     "Computer": [
       {"id": 1, "question": "What is a computer?", "options": ["A machine that can do calculations", "A toy", "A book", "A pen"], "answer": "A machine that can do calculations", "level": "easy"},
@@ -314,7 +339,12 @@
       {"id": 47, "question": "The keyboard has ________ keys.", "options": ["Many", "Only 10", "Only 26", "Only 5"], "answer": "Many", "level": "easy"},
       {"id": 48, "question": "We should sit at a proper ________ while using computer.", "options": ["Distance", "Height only", "Angle only", "None"], "answer": "Distance", "level": "easy"},
       {"id": 49, "question": "We should always ________ the computer after use.", "options": ["Leave on", "Shut down properly", "Cover with cloth only", "Remove all wires"], "answer": "Shut down properly", "level": "easy"},
-      {"id": 50, "question": "A computer can help us in ________.", "options": ["Only playing games", "Learning and doing work", "Only watching movies", "Only drawing"], "answer": "Learning and doing work", "level": "easy"}
+      {"id": 50, "question": "A computer can help us in ________.", "options": ["Only playing games", "Learning and doing work", "Only watching movies", "Only drawing"], "answer": "Learning and doing work", "level": "easy"},
+      {"id": 51, "question": "Why is CPU called the brain of the computer?", "options": ["It looks like a brain", "It processes all instructions and data", "It is the largest part", "It is very heavy"], "answer": "It processes all instructions and data", "level": "hard"},
+      {"id": 52, "question": "What is the difference between Hardware and Software?", "options": ["Hardware is physical parts, Software is programs", "Both are same", "Hardware is programs, Software is physical", "None"], "answer": "Hardware is physical parts, Software is programs", "level": "hard"},
+      {"id": 53, "question": "Which of the following is correct?", "options": ["Monitor is an input device", "Keyboard is an output device", "Printer is an output device", "Mouse is an output device"], "answer": "Printer is an output device", "level": "hard"},
+      {"id": 54, "question": "What will happen if we do not shut down the computer properly?", "options": ["Nothing", "Data may get corrupted or lost", "Computer becomes faster", "Screen becomes brighter"], "answer": "Data may get corrupted or lost", "level": "hard"},
+      {"id": 55, "question": "RAM is a type of ________ memory.", "options": ["Permanent", "Temporary", "External", "None"], "answer": "Temporary", "level": "hard"}
     ],
     "GK": [
       {"id": 1, "question": "What is the capital of India?", "options": ["Mumbai", "New Delhi", "Kolkata", "Chennai"], "answer": "New Delhi", "level": "easy"},
@@ -366,7 +396,12 @@
       {"id": 47, "question": "Who is known as the Nightingale of India?", "options": ["Lata Mangeshkar", "Sarojini Naidu", "Indira Gandhi", "Mother Teresa"], "answer": "Sarojini Naidu", "level": "moderate"},
       {"id": 48, "question": "Which animal is the national heritage animal of India?", "options": ["Tiger", "Lion", "Elephant", "Cow"], "answer": "Elephant", "level": "moderate"},
       {"id": 49, "question": "What is the name of our national aquatic animal?", "options": ["Shark", "Dolphin (River Dolphin)", "Whale", "Crocodile"], "answer": "Dolphin (River Dolphin)", "level": "moderate"},
-      {"id": 50, "question": "Which is the national calendar of India?", "options": ["Gregorian", "Saka", "Hijri", "None"], "answer": "Saka", "level": "moderate"}
+      {"id": 50, "question": "Which is the national calendar of India?", "options": ["Gregorian", "Saka", "Hijri", "None"], "answer": "Saka", "level": "moderate"},
+      {"id": 51, "question": "Who is known as the Missile Man of India and what was his major contribution?", "options": ["A.P.J. Abdul Kalam - Missile technology and education", "Nehru - Freedom struggle", "Gandhi - Non-violence", "Patel - Unification of states"], "answer": "A.P.J. Abdul Kalam - Missile technology and education", "level": "hard"},
+      {"id": 52, "question": "Which is the largest state of India by area and which is the smallest?", "options": ["Rajasthan - Goa", "Maharashtra - Sikkim", "Uttar Pradesh - Goa", "Madhya Pradesh - Tripura"], "answer": "Rajasthan - Goa", "level": "hard"},
+      {"id": 53, "question": "The national anthem of India was written by Rabindranath Tagore. In which language was it originally written?", "options": ["Hindi", "Bengali", "Sanskrit", "English"], "answer": "Bengali", "level": "hard"},
+      {"id": 54, "question": "Why is the River Ganga considered the national river of India?", "options": ["It is the longest river", "It has cultural, religious and geographical importance", "It is the cleanest river", "It flows only in one state"], "answer": "It has cultural, religious and geographical importance", "level": "hard"},
+      {"id": 55, "question": "How many states and Union Territories does India currently have?", "options": ["28 States and 8 UTs", "29 States and 7 UTs", "28 States and 9 UTs", "27 States and 8 UTs"], "answer": "28 States and 8 UTs", "level": "hard"}
     ]
   }
 }

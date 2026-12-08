@@ -2,7 +2,7 @@
   "session": "2025-26",
   "tag": "BAB",
   "class": 3,
-  "note": "Easy + Moderate | Full NCERT based | Same for all schools",
+  "note": "Easy + Moderate + Hard | Full NCERT based | Suitable for Class 3",
   "subjects": {
     "Hindi": [
       {"id": 1, "question": "स्वर कितने होते हैं?", "options": ["10", "11", "12", "13"], "answer": "11", "level": "easy"},

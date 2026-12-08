@@ -215,10 +215,11 @@ th{background:#f8fafc;font-size:12px}
 
     <section class="panel no-print" id="bulkPaymentPanel">
       <h2>💳 सभी विद्यार्थियों की एक साथ फीस जमा करें</h2>
-      <p class="hint">इस Session के सभी विद्यार्थियों की फीस ₹170 प्रति विद्यार्थी के हिसाब से जमा होगी। Submit करने के बाद Admin भुगतान जाँचकर Approve करेगा। अगर Admin payment delete कर दे तो यहाँ फिर से "Not Submitted" दिखेगा और दोबारा submit कर सकते हैं।</p>
+      <p class="hint">इस Session में विद्यार्थियों द्वारा चुने गए कुल Subjects के हिसाब से फीस ₹170 प्रति Subject जमा होगी। Submit करने के बाद Admin भुगतान जाँचकर Approve करेगा।</p>
       <div class="school-grid">
         <div class="info"><small>कुल विद्यार्थी</small><strong id="bulkStudentCount">0</strong></div>
-        <div class="info"><small>प्रति विद्यार्थी</small><strong>₹170</strong></div>
+        <div class="info"><small>चुने गए कुल Subjects</small><strong id="bulkSubjectCount">0</strong></div>
+        <div class="info"><small>प्रति Subject फीस</small><strong>₹170</strong></div>
         <div class="info"><small>कुल देय राशि</small><strong id="bulkTotalAmount">₹0</strong></div>
         <div class="info"><small>Payment Status</small><strong id="bulkPaymentStatus">Not Submitted</strong></div>
       </div>
@@ -228,8 +229,8 @@ th{background:#f8fafc;font-size:12px}
       <div id="bulkPaymentBox" class="hidden">
         <p><strong>PhonePe / Google Pay / UPI — Total Amount Pay करें</strong></p>
         <p class="hint" style="text-align:center;margin-bottom:8px">
-          जितने विद्यार्थी register हैं, उतनी ही राशि QR में automatically लग जाएगी
-          (<strong>₹170 × students</strong>).
+          विद्यार्थियों द्वारा चुने गए कुल Subjects के अनुसार राशि QR में automatically लगेगी
+          (<strong>₹170 × selected subjects</strong>).
         </p>
         <div style="text-align:center;margin:10px 0 6px;font-size:22px;font-weight:bold;color:#1e3a8a" id="bulkPayAmountLabel">Pay ₹0</div>
         <img id="bulkUpiQr" src="" alt="Dynamic UPI QR with total amount" width="280" height="280" style="display:block;width:min(100%,280px);height:auto;margin:8px auto 12px;border:1px solid #e2e8f0;border-radius:12px;background:#fff">
@@ -339,7 +340,11 @@ $("schoolProfileForm").addEventListener("submit", async event => {
       profileUpdatedAt: new Date().toISOString()
     };
 
-    await update(ref(db, `schools/${currentUser.uid}`), profileUpdates);
+    const profilePathUpdates = {};
+    Object.entries(profileUpdates).forEach(([key, value]) => {
+      profilePathUpdates[`schools/${currentUser.uid}/${key}`] = value;
+    });
+    await update(ref(db), profilePathUpdates);
     school = { ...school, ...profileUpdates };
     $("welcomeName").textContent = schoolName;
     $("schoolName").textContent = schoolName;
@@ -550,7 +555,7 @@ async function deleteStudent(id) {
 }
 
 // Bulk UPI fee submission: records remain pending until Admin approves.
-const BULK_FEE_PER_STUDENT = 170;
+const BULK_FEE_PER_SUBJECT = 170;
 // >>> अपना UPI ID यहाँ डालें (यही QR और Pay button में amount के साथ जाएगा) <<<
 const UPI_PAYEE_VPA = "kaushal851127@ybl";          // e.g. 9876543210@ybl / school@okaxis
 const UPI_PAYEE_NAME = "Bihar Academic Battle"; // Account / merchant display name
@@ -562,7 +567,7 @@ function buildUpiUri(amount) {
     pa: UPI_PAYEE_VPA,
     pn: UPI_PAYEE_NAME,
     cu: "INR",
-    tn: "BAB School Fee " + (activeSession || "")
+    tn: "BAB Subject Fee " + (activeSession || "")
   });
   if (Number.isFinite(am) && am > 0) params.set("am", am.toFixed(2));
   return "upi://pay?" + params.toString();
@@ -652,7 +657,8 @@ function renderPaymentReceipt(request) {
     ["School Code", receipt.schoolCode || request.schoolCode || school.schoolCode],
     ["Academic Session", receipt.session || request.session || activeSession],
     ["Students Count", receipt.studentCount ?? request.studentCount],
-    ["Fee per Student", "₹" + Number(receipt.feePerStudent ?? request.feePerStudent ?? BULK_FEE_PER_STUDENT).toLocaleString("en-IN")],
+    ["Selected Subjects Count", receipt.subjectCount ?? request.subjectCount],
+    ["Fee per Subject", "₹" + Number(receipt.feePerSubject ?? request.feePerSubject ?? BULK_FEE_PER_SUBJECT).toLocaleString("en-IN")],
     ["UTR / Transaction ID", receipt.utr || request.utr],
     ["Payment Date", receipt.paidAt || request.paidAt],
     ["Approved At", receipt.approvedAt],
@@ -734,7 +740,8 @@ function paymentReceiptPlainText() {
     "School Code: " + receiptValue(receipt.schoolCode || request.schoolCode || school.schoolCode),
     "Session: " + receiptValue(receipt.session || request.session || activeSession),
     "Students: " + receiptValue(receipt.studentCount ?? request.studentCount),
-    "Fee per Student: ₹" + Number(receipt.feePerStudent ?? request.feePerStudent ?? BULK_FEE_PER_STUDENT).toLocaleString("en-IN"),
+    "Selected Subjects: " + receiptValue(receipt.subjectCount ?? request.subjectCount),
+    "Fee per Subject: ₹" + Number(receipt.feePerSubject ?? request.feePerSubject ?? BULK_FEE_PER_SUBJECT).toLocaleString("en-IN"),
     "UTR: " + receiptValue(receipt.utr || request.utr),
     "Payment Date: " + receiptValue(receipt.paidAt || request.paidAt),
     "Approved At: " + receiptValue(receipt.approvedAt),
@@ -765,16 +772,27 @@ $("copyPaymentReceiptBtn").addEventListener("click", async () => {
   }
 });
 
+function countSelectedSubjects(rows = Object.entries(registrations)) {
+  return rows.reduce((sum, [, student]) => {
+    const subjects = Array.isArray(student?.subjects)
+      ? [...new Set(student.subjects.filter(subject => typeof subject === "string" && subject.trim()))]
+      : [];
+    return sum + subjects.length;
+  }, 0);
+}
+
 function updateBulkPaymentSummary() {
   const rows = Object.entries(registrations);
-  const count = rows.length;
-  const total = count * BULK_FEE_PER_STUDENT;
-  $("bulkStudentCount").textContent = String(count);
+  const studentCount = rows.length;
+  const subjectCount = countSelectedSubjects(rows);
+  const total = subjectCount * BULK_FEE_PER_SUBJECT;
+  $("bulkStudentCount").textContent = String(studentCount);
+  $("bulkSubjectCount").textContent = String(subjectCount);
   $("bulkTotalAmount").textContent = "₹" + total.toLocaleString("en-IN");
-  $("bulkPaymentBox").classList.toggle("hidden", count === 0);
+  $("bulkPaymentBox").classList.toggle("hidden", subjectCount === 0);
 
-  // Dynamic QR / UPI link with exact total for current student count
-  if (count > 0) refreshUpiQr(total);
+  // Dynamic QR / UPI link with exact total for selected subject count
+  if (subjectCount > 0) refreshUpiQr(total);
 
   // Prefer live bulkPaymentRequests node over stale student paymentStatus flags
   if (activeBulkRequest) {
@@ -792,12 +810,15 @@ function updateBulkPaymentSummary() {
 
 $("bulkSubmitBtn").addEventListener("click", async () => {
   const rows = Object.entries(registrations);
+  const subjectCount = countSelectedSubjects(rows);
   if (!currentUser || !rows.length) return showMessage("bulkPaymentMessage", "पहले कम से कम एक विद्यार्थी का registration जोड़ें।");
+  if (!subjectCount) return showMessage("bulkPaymentMessage", "किसी भी विद्यार्थी ने Subject नहीं चुना है। पहले Subject चुनकर registration अपडेट करें।");
+  const totalAmount = subjectCount * BULK_FEE_PER_SUBJECT;
   const utr = $("bulkUtr").value.trim();
   const paidAt = $("bulkPaidAt").value;
   if (!/^[A-Za-z0-9-]{6,80}$/.test(utr)) return showMessage("bulkPaymentMessage", "सही UTR / Transaction ID दर्ज करें।");
   if (!paidAt) return showMessage("bulkPaymentMessage", "Payment की तारीख और समय दर्ज करें।");
-  if (!confirm(rows.length + " विद्यार्थियों के लिए कुल ₹" + (rows.length * BULK_FEE_PER_STUDENT).toLocaleString("en-IN") + " की payment request भेजें?")) return;
+  if (!confirm(subjectCount + " चुने गए Subjects (" + rows.length + " विद्यार्थी) के लिए कुल ₹" + totalAmount.toLocaleString("en-IN") + " की payment request भेजें?")) return;
 
   const btn = $("bulkSubmitBtn");
   btn.disabled = true;
@@ -817,8 +838,10 @@ $("bulkSubmitBtn").addEventListener("click", async () => {
       session: activeSession,
       studentIds: rows.map(([id]) => id),
       studentCount: rows.length,
-      feePerStudent: BULK_FEE_PER_STUDENT,
-      totalAmount: rows.length * BULK_FEE_PER_STUDENT,
+      subjectCount,
+      feePerSubject: BULK_FEE_PER_SUBJECT,
+      feePerStudent: BULK_FEE_PER_SUBJECT,
+      totalAmount,
       utr,
       paidAt,
       status: "pending",
